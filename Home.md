@@ -134,7 +134,7 @@ Out of the box `cereebro-server-spring-boot-starter` allows you to target
 
 ### Using Spring Cloud and Eureka
 
-The most powerful way to use Cereebro is along with [Netflix OSS and the Eureka server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server/_edit#create-a-cereebro-server).
+The most powerful way to use Cereebro is along with [Netflix OSS and the Eureka server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server#create-a-cereebro-server).
 
 ### Other sources
 
