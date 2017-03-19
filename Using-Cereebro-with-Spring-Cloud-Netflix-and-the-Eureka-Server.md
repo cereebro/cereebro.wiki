@@ -22,11 +22,11 @@ Add the following Spring Cloud starter in each application's pom.xml :
 
 This starter will add the following behavior to your app :
 
- * detect beans annotated with Cereebro annotations : `@DependencyHint`, `@ConsumerHint` or `@RelationshipHints`
- * detect relationships declared in application properties
  * detect automatically :
    * SQL databases dependencies
    * Apache Cassandra database dependencies
+ * detect beans annotated with Cereebro annotations : `@DependencyHint`, `@ConsumerHint` or `@RelationshipHints`
+ * detect relationships declared in application properties
  * automatically detect `@FeignClient` annotated beans as dependencies
  * provide an actuator endpoint `/cereebro/snitch` that will reveal your applications relationships
  * populate the Eureka instance metadata with the Snitch endpoint URI and JSON `SystemFragment`  
