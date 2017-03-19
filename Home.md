@@ -73,7 +73,7 @@ One valid case for relying on properties is to document a consumer outside the s
 To detect new types of components, you can provide your own implementations of `RelationshipDetector` and declare them as Spring beans.  
 The Cereebro Snitch endpoint aggregates the results of all relationship detector instances in the Spring context.
 
-We welcome contributions to the `cereebro-snitch-spring-boot-autoconfigure` and `cereebro-spring-cloud-autoconfigure` modules for technologies or frameworks supported by Spring Boot and Spring Cloud !
+We welcome contributions to the `cereebro-snitch-spring-boot-autoconfigure` and `cereebro-spring-cloud-autoconfigure` modules for technologies and frameworks supported by Spring Boot and Spring Cloud !
 
 ### Application properties
 
