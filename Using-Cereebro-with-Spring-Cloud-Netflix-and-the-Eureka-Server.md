@@ -33,7 +33,7 @@ This starter will add the following behavior to your app :
 
 ## Create a Cereebro Server
 
-Two options for the Cereebro server :
+Two options for the Cereebro server using Eureka :
 
  * Create a separate Spring Cloud application that will consume the Eureka server's metadata (`DiscoveryClient`)
  * Use the Cereebro add-on for the Eureka server
