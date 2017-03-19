@@ -29,9 +29,9 @@ On the server side :
 Even though the cereebro server does not need your applications to be Spring based, 
 the most effective and interesting way to use Cereebro is by coupling it with Spring Cloud and Netflix OSS.
 
- * [Cereebro, Netflix OSS and the Eureka server](Using-Cereebro-with-Spring-Cloud-Netflix-and-Eureka)
+ * [Cereebro, Netflix OSS and the Eureka server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server)
 
-## Customizing the Cereebro snitch
+## Cereebro Snitch
 
 ### Application properties
 
@@ -89,7 +89,7 @@ The Cereebro Snitch endpoint aggregates the results of all relationship detector
 We welcome contributions to the `cereebro-snitch-spring-boot-autoconfigure` and `cereebro-spring-cloud-autoconfigure` modules 
 for technologies or frameworks supported by Spring Boot / Cloud !
 
-## Customizing the Cereebro server
+## Cereebro Server
 
 ### Application properties
 
