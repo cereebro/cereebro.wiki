@@ -45,9 +45,7 @@ Out of the box `cereebro-snitch-spring-boot-starter` adds the following features
    * Apache Cassandra database dependencies
  * detect beans annotated with Cereebro annotations : `@DependencyHint`, `@ConsumerHint` or `@RelationshipHints`
  * detect relationships declared in application properties
- * automatically detect `@FeignClient` annotated beans as dependencies
  * provide an actuator `Snitch` endpoint that will reveal your applications relationships
- * populate the Eureka instance metadata with the Snitch endpoint URI and JSON `SystemFragment` 
 
 When using Spring Cloud Netflix, `cereebro-snitch-netflix-spring-cloud-starters` adds up :
 
