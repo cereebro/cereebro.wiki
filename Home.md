@@ -146,7 +146,7 @@ Out of the box `cereebro-server-spring-boot-starter` allows you to target a fixe
 This approach is somewhat limited, especially in a micro-service architecture where components come by the dozen.  
 Services may also have various security mechanisms to secure their Snitch endpoint, which we don't handle at this time (Spring's UrlResource does not handle curl style HTTP Basic credentials `http://user:password@hostname`).
 
-The most powerful way to use Cereebro is along with [Netflix OSS and the Eureka server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server#create-a-cereebro-server).  
+The most powerful way to use Cereebro is along with [Spring Cloud, Netflix OSS and the Eureka server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server#create-a-cereebro-server).  
 The Eureka server is a perfect Snitch registry because it should know every application in your system.  
 See the dedicated documentation for more information on how we use Eureka.
 
