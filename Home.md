@@ -3,15 +3,13 @@
 ## Getting Started
 
 Even though the cereebro server does not need your applications to be Spring based, 
-the most effective and interesting way to use Cereebro is by coupling it with [Spring Cloud](http://projects.spring.io/spring-cloud) and [Netflix OSS](https://netflix.github.io).
-
-[Getting started with Cereebro, Netflix OSS and the Eureka server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server)
+the most effective and interesting way to use Cereebro is by coupling it with [Spring Cloud](http://projects.spring.io/spring-cloud) and [Netflix OSS](https://netflix.github.io) : [Get started with Cereebro, Netflix OSS and the Eureka server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server)
 
 ## Key concepts
 
 Cereebro is made of two parts :
 
- * Cereebro Snitch : an "agent" installed on every application, that _snitches_ on the component and its relationship
+ * Cereebro Snitch : an "agent" installed on every application, that _snitches_ on the component and its relationship with others
  * Cereebro Server : reads the information provided by all the snitches in the system, and aggregates them to reconstitute the whole component graph
 
 ## Core classes
@@ -33,6 +31,9 @@ On the server side :
 
 ## Cereebro Snitch
 
+Each of your application should be enhanced with the Cereebro Snitch so it can publish its relationships.  
+
+We provide Spring Boot and Spring Cloud starters to speed things up.  
 Out of the box `cereebro-snitch-spring-boot-starter` adds the following features to your application : 
 
  * detect automatically :
@@ -41,7 +42,7 @@ Out of the box `cereebro-snitch-spring-boot-starter` adds the following features
  * detect beans annotated with Cereebro annotations : `@DependencyHint`, `@ConsumerHint` or `@RelationshipHints`
  * detect relationships declared in application properties
  * automatically detect `@FeignClient` annotated beans as dependencies
- * provide an actuator endpoint `/cereebro/snitch` that will reveal your applications relationships
+ * provide an actuator `Snitch` endpoint that will reveal your applications relationships
  * populate the Eureka instance metadata with the Snitch endpoint URI and JSON `SystemFragment` 
 
 When using Spring Cloud Netflix, `cereebro-snitch-netflix-spring-cloud-starters` adds up :
@@ -49,16 +50,18 @@ When using Spring Cloud Netflix, `cereebro-snitch-netflix-spring-cloud-starters`
  * detect `@FeignClient` annotated beans as dependencies (`cereebro-snitch-feign-spring-cloud-starter`)
  * populate the Eureka instance metadata with the Snitch endpoint URI and JSON `SystemFragment` (`cereebro-snitch-eureka-spring-cloud-starter`)
 
+You could implement your own `Snitch` without Spring if you wanted to, as the `cereebro-core` modules does not depend on Spring. It would probably make you rewrite most of the relationship detection features though, as ours rely on the Spring Context and Spring Boot's conditional features.
+
 ### Automatic relationship detections
 
 The interface `RelationshipDetector` is in charge of analyzing some kind of application relationship.  
 
 Cereebro provides the following implementations by default : 
 
- * DataSourceRelationshipDetector : RDBMS dependencies
- * CassandraRelationshipDetector : Apache Cassandra dependencies
- * FeignClientAnnotationRelationshipDetector : HTTP service dependencies
- * ConfigurationPropertiesRelationshipDetector : Cereebro properties
+ * `DataSourceRelationshipDetector` : RDBMS dependencies
+ * `CassandraRelationshipDetector` : Apache Cassandra dependencies
+ * `FeignClientAnnotationRelationshipDetector` : HTTP service dependencies
+ * `ConfigurationPropertiesRelationshipDetector` : Cereebro properties
 
 Note that configuration properties should be used as a last resort for dependencies.  
 You should try to document dependencies by annotating beans and configuration classes with Cereebro annotations, because everything your application depends on should be materialized by some bean.  
@@ -120,20 +123,6 @@ Snitch actuator Endpoint properties :
 
 ## Cereebro Server
 
-### Application properties
-
-`CereebroServerProperties` :
-
-    # Display name of your system
-    cereebro.server.system.name=cereebro
-    
-    # Relative path of the system resource (JSON/HTML)
-    cereebro.server.system.path=/cereebro/system
-    
-    # Fixed list of Spring springframework.io.Resource that produce SystemFragment JSON
-    # Use comma separated strings for properties files, or an array for yaml
-    cereebro.server.system.snitch.resources=
-
 ### Other sources
 
 The Cereebro server browses `SnitchRegistry` instances to access each Snitch.  
@@ -152,3 +141,17 @@ either on the Cereebro server using Spring MVC, or from a separate web applicati
 
 From the Cereebro server you can indeed use the Java API directly.  
 To retrieve the `System` object provided by the HTTP API, you can get a `SystemService` instance injected from the Spring Context.
+
+### Application properties
+
+`CereebroServerProperties` :
+
+    # Display name of your system
+    cereebro.server.system.name=cereebro
+    
+    # Relative path of the system resource (JSON/HTML)
+    cereebro.server.system.path=/cereebro/system
+    
+    # Fixed list of Spring springframework.io.Resource that produce SystemFragment JSON
+    # Use comma separated strings for properties files, or an array for yaml
+    cereebro.server.system.snitch.resources=
