@@ -9,8 +9,8 @@ the most effective and interesting way to use Cereebro is by coupling it with [S
 
 Cereebro is made of two parts :
 
- * Cereebro Snitch : an "agent" installed on every application, that _snitches_ on the component and its relationship with others
- * Cereebro Server : reads the information provided by all the snitches in the system, and aggregates them to reconstitute the whole component graph
+ * [Cereebro Snitch](#cereebro-snitch) : an "agent" installed on every application, that _snitches_ on the component and its relationship with others
+ * [Cereebro Server](#cereebro-server) : reads the information provided by all the snitches in the system, and aggregates them to reconstitute the whole component graph
 
 ## Core classes
 
@@ -31,7 +31,11 @@ On the server side :
 
 ## Cereebro Snitch
 
-Each of your application should be enhanced with the Cereebro Snitch so it can publish its relationships.  
+A Cereebro Snitch consists of two things : 
+ * a unique URI that can be accessed somehow
+ * providing a `SystemFragment`, either as a Java object or JSON
+
+Each of your application should be enhanced with the Cereebro Snitch so it can publish information about its relationships.  
 
 We provide Spring Boot and Spring Cloud starters to speed things up.  
 Out of the box `cereebro-snitch-spring-boot-starter` adds the following features to your application : 
@@ -122,6 +126,15 @@ Snitch actuator Endpoint properties :
     endpoints.cereebro.sensitive=true
 
 ## Cereebro Server
+
+The Cereebro Server is an aggregator of snitched information.  
+It must know the location of every `Snitch` in the system through its `SnitchRegistry`. 
+
+Out of the box `cereebro-server-spring-boot-starter` allows you to target
+
+### Using Spring Cloud and Eureka
+
+The most powerful way to use Cereebro is along with [Netflix OSS and the Eureka server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server/_edit#create-a-cereebro-server).
 
 ### Other sources
 
