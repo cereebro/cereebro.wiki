@@ -128,7 +128,9 @@ Snitch actuator Endpoint properties :
 The Cereebro Server is an aggregator of snitched information.  
 It must know the location of every `Snitch` in the system through its `SnitchRegistry`. 
 
-Out of the box `cereebro-server-spring-boot-starter` allows you to target
+Out of the box `cereebro-server-spring-boot-starter` allows you to target a fixed set of JSON resources (on the file system, classpath, HTTP...) through configuration properties, for example : 
+
+
 
 ### Using Spring Cloud and Eureka
 
