@@ -47,7 +47,7 @@ Out of the box `cereebro-snitch-spring-boot-starter` adds the following features
  * detect relationships declared in application properties
  * provide an actuator `Snitch` endpoint that will reveal your applications relationships
 
-When using Spring Cloud Netflix, `cereebro-snitch-netflix-spring-cloud-starters` adds up :
+When using Spring Cloud Netflix, which we highly recommend for micro-service architectures, `cereebro-snitch-netflix-spring-cloud-starters` adds up :
 
  * detect `@FeignClient` annotated beans as dependencies (`cereebro-snitch-feign-spring-cloud-starter`)
  * populate the Eureka instance metadata with the Snitch endpoint URI and JSON `SystemFragment` (`cereebro-snitch-eureka-spring-cloud-starter`)
@@ -70,10 +70,10 @@ You should try to document dependencies by annotating beans and configuration cl
 Consumers are not known by the application most of the times, but if these consumers cary the Cereebro Snitch, the Cereebro server will be able to reconstitute the relationship from the other side.  
 One valid case for relying on properties is to document a consumer outside the scope of the system.
 
-To detect new types of components, you can provide your own implementations of `RelationshipDetector` and declare them as Spring beans.  
+To detect new types of components, you can provide your own implementations of `RelationshipDetector` and declare them as Spring beans. For annotation based detection, you can extend `AnnotationRelationshipDetector<T>`.  
 The Cereebro Snitch endpoint aggregates the results of all relationship detector instances in the Spring context.
 
-We welcome contributions to the `cereebro-snitch-spring-boot-autoconfigure` and `cereebro-spring-cloud-autoconfigure` modules for technologies and frameworks supported by Spring Boot and Spring Cloud !
+We welcome contributions to the `cereebro-snitch-spring-boot-autoconfigure` and `cereebro-spring-cloud-autoconfigure` modules for technologies and frameworks supported by Spring Boot and Spring Cloud.
 
 ### Application properties
 
