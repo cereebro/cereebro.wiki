@@ -77,7 +77,7 @@ public class CereebroServerEurekaClientApplication {
 }
 ```
 
-Configure the application to target your existing Eureka server with traditional Eureka client properties :
+Configure the application to target your [Eureka Server](http://cloud.spring.io/spring-cloud-netflix/spring-cloud-netflix.html#spring-cloud-eureka-server) with traditional [Eureka client properties](http://cloud.spring.io/spring-cloud-netflix/spring-cloud-netflix.html#_service_discovery_eureka_clients) :
 
     # No need to declare the Cereebro server as a service instance
     eureka.client.register-with-eureka=false
