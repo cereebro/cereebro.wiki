@@ -81,9 +81,9 @@ Some relationships cannot be detected automatically by us. For example, you may 
 We have create Cereebro annotations to document your Spring `@Configuration` classes, `@Bean` factory methods or `@Component` classes.
  : 
 
- * `@DependencyHint` declares a `Dependency` on a component
- * `@ConsumerHint` declares a component that is a `Consumer` of the application
- * `@RelationshipHints` allows you to declare multiple dependency and consumer hints at once
+ * [`@DependencyHint`] declares a [`Dependency`] on a component
+ * [`@ConsumerHint`] declares a component that is a [`Consumer`] of the application
+ * [`@RelationshipHints`] allows you to declare multiple dependency and consumer hints at once
 
 Most of the time, you should be only documenting dependencies as they are always "materialized" by some bean or configuration. Consumers can be retrieved the other way around : if component A is a consumer of component B, then component B is a dependency of component A. The Cereebro server will resolve the dependencies of both components, and figure out the consumer relationship.
 
@@ -284,3 +284,8 @@ To retrieve the `System` object provided by the HTTP API, you can get a `SystemS
 [`SnitchRegistry`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/SnitchRegistry.java
 [`System`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/System.java
 [`SystemResolver`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/SystemResolver.java
+[`@DependencyHint`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/annotation/DependencyHint.java
+[`Dependency`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/Dependency.java
+[`@ConsumerHint`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/annotation/ConsumerHint.java
+[`Consumer`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/Consumer.java
+[`@RelationshipHints`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/annotation/RelationshipHints.java
