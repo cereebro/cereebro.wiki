@@ -170,6 +170,35 @@ Typical output looks like this JSON [`SystemFragment`] :
 }
 ```
 
+### Using Spring Cloud Netflix and Eureka
+
+When using the Snitch for Spring Cloud Netflix (`cereebro-snitch-netflix-spring-cloud-starter`), Cereebro will populate Eureka metadata upon registration with the Eureka server.  
+
+![cereebro-eureka-component-diagram](https://github.com/cereebro/cereebro.github.io/blob/a3ffb9f661a31c4f74ed3fc106a9216d6d36e164/images/cereebro-eureka.png?raw=true)
+
+The following metadata keys are set by the [`EurekaMetadataPopulator`] : 
+
+ * `io.cereebro.snitch.uri` : The Snitch absolute URI
+ * `io.cereebro.snitch.system-fragment-json` : String containing a [`SystemFragment`] serialized as JSON
+
+The Cereebro Server processes the system fragment directly, the Snitch URI is only here "just in case".
+
+By default, our [`EurekaMetadataPopulator`] uses the same logic as spring-cloud-netflix to to determine the hostname and port, see [`EurekaInstanceConfigBean#getHostname(boolean)`](https://github.com/spring-cloud/spring-cloud-netflix/blob/master/spring-cloud-netflix-eureka-client/src/main/java/org/springframework/cloud/netflix/eureka/EurekaInstanceConfigBean.java).
+
+Like they do for the health and info endpoints, we allow you to override the declared Snitch URI with two mutually exclusive properties :
+
+    # The absolute path of the Snitch endpoint
+    #   This setting will take precedence over the relative path if both are set.
+    #   Use this if the actuator runs on a different port than the application server,
+    #   or if you want to register an https url.
+    cereebro.eureka.instance.snitch.url=
+
+    # The relative path of the Snitch endpoint
+    #   This path is relative to the server's address.
+    #   Use this setting if the actuator runs on the same port as the application server,
+    #   but either the application or the management (or both) have a specific context path.
+    cereebro.eureka.instance.snitch.url-path=
+
 ### Application properties
 
 [`CereebroProperties`] :
@@ -310,3 +339,4 @@ To retrieve the [`System`] object provided by the HTTP API, you can get a [`Syst
 [`CereebroServerProperties`]: https://github.com/cereebro/cereebro/blob/master/cereebro-server/src/main/java/io/cereebro/server/CereebroServerProperties.java
 [`CereebroProperties`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/CereebroProperties.java
 [`CereebroSnitchMvcEndpoint`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/actuate/CereebroSnitchMvcEndpoint.java
+[`EurekaMetadataPopulator`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring-cloud-autoconfigure/src/main/java/io/cereebro/spring/cloud/autoconfigure/eureka/EurekaMetadataPopulator.java
