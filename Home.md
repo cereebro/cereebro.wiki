@@ -313,7 +313,7 @@ To retrieve the [`System`] object provided by the HTTP API, you can get a [`Syst
     # Relative path of the system resource (JSON/HTML)
     cereebro.server.system.path=/cereebro/system
     
-    # Fixed list of Spring springframework.io.Resource that produce SystemFragment JSON
+    # Fixed list of Spring org.springframework.core.io.Resource that produce SystemFragment JSON
     # Use comma separated strings for properties files, or an array for yaml
     cereebro.server.system.snitch.resources=
 
