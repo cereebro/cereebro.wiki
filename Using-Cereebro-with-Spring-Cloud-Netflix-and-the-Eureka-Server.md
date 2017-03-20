@@ -55,7 +55,7 @@ Create a new Spring Cloud application with the following dependencies :
 ```xml
 <dependency>
     <groupId>io.cereebro</groupId>
-    <artifactId>cereebro-server</artifactId>
+    <artifactId>cereebro-server-spring-boot-starter</artifactId>
 </dependency>
 <dependency>
     <groupId>io.cereebro</groupId>
