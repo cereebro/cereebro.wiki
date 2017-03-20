@@ -13,20 +13,20 @@ Cereebro is made of two parts :
 
 ## Core classes
 
- * `Component` : The base unit of a system : application, database, cache, file... for the moment only the minimal component attributes are managed (name + type)
- * `ComponentRelationships` : a `Component` and its relationships with others (`Dependency` or `Consumer` components)
+ * [`Component`] : The base unit of a system : application, database, cache, file... for the moment only the minimal component attributes are managed (name + type)
+ * [`ComponentRelationships`] : a `Component` and its relationships with others (`Dependency` or `Consumer` components)
 
 On the client side (Snitch) :
 
- * `RelationshipDetector` : analyses the internals of an application to detect relationships with other components
- * `Snitch` : reveals information on a `Component` and its relationships by using `RelationshipDetector`s
- * `SystemFragment` : a portion of a given system, revealed from a `Snitch`'s point of view
+ * [`RelationshipDetector`] : analyses the internals of an application to detect relationships with other components
+ * [`Snitch`] : reveals information on a `Component` and its relationships by using `RelationshipDetector`s
+ * [`SystemFragment`] : a portion of a given system, revealed from a `Snitch`'s point of view
 
 On the server side :
 
- * `SnitchRegistry` : holds a registry of `Snitch` intances
- * `System` : The big picture, consisting of all `Component`s and their relationships
- * `SystemResolver` : browses a `SnitchRegistry` to build the dependency graph of a `System`
+ * [`SnitchRegistry`] : holds a registry of `Snitch` intances
+ * [`System`] : The big picture, consisting of all `Component`s and their relationships
+ * [`SystemResolver`] : browses a `SnitchRegistry` to build the dependency graph of a `System`
 
 ## Cereebro Snitch
 
@@ -121,6 +121,49 @@ Example on a Spring `@Component` class (`@Service`, `@Repository`, `@Controller`
 @DependencyHint(name = "google-maps-api", type = "application/http")
 public class TrackingService {
     // ...
+}
+```
+
+### Snitch Endpoint
+
+The Snitch Endpoint is a [Spring Boot actuator endpoint](http://docs.spring.io/spring-boot/docs/current/reference/html/production-ready-endpoints.html) that publishes the relationships information detected.
+
+It can be accessed by default at `/cereebro/snitch`. This path is relative to the actuator, see the [Spring Boot  documentation](http://docs.spring.io/spring-boot/docs/current/reference/html/production-ready-endpoints.html) for more.
+
+Typical output looks like this JSON [`SystemFragment`] : 
+
+```json
+{  
+   "componentRelationships":[  
+      {  
+         "component":{  
+            "name":"my-application",
+            "type":"application/http"
+         },
+         "dependencies":[  
+            {
+               "component":{  
+                  "name":"some_mysql_schema",
+                  "type":"database/relational"
+               }
+            },
+            {  
+               "component":{  
+                  "name":"some-api",
+                  "type":"application/http"
+               }
+            }
+         ],
+         "consumers":[  
+            {  
+               "component":{  
+                  "name":"android-app",
+                  "type":"application/mobile/android"
+               }
+            }
+         ]
+      }
+  ]
 }
 ```
 
@@ -232,3 +275,12 @@ To retrieve the `System` object provided by the HTTP API, you can get a `SystemS
     # Fixed list of Spring springframework.io.Resource that produce SystemFragment JSON
     # Use comma separated strings for properties files, or an array for yaml
     cereebro.server.system.snitch.resources=
+
+[`Component`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/Component.java
+[`ComponentRelationships`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/ComponentRelationships.java
+[`RelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/RelationshipDetector.java
+[`Snitch`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/Snitch.java
+[`SystemFragment`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/SystemFragment.java
+[`SnitchRegistry`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/SnitchRegistry.java
+[`System`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/System.java
+[`SystemResolver`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/SystemResolver.java
