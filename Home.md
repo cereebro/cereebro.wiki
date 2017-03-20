@@ -129,7 +129,7 @@ public class TrackingService {
 
 ### Snitch Endpoint
 
-The Snitch Endpoint is a [Spring Boot actuator endpoint](http://docs.spring.io/spring-boot/docs/current/reference/html/production-ready-endpoints.html) that publishes the relationships information detected.
+The [Snitch Endpoint][`CereebroSnitchMvcEndpoint`] is a [Spring Boot actuator endpoint](http://docs.spring.io/spring-boot/docs/current/reference/html/production-ready-endpoints.html) that publishes the relationships information detected.
 
 It can be accessed by default at `/cereebro/snitch`. This path is relative to the actuator, see the [Spring Boot  documentation](http://docs.spring.io/spring-boot/docs/current/reference/html/production-ready-endpoints.html) for more.
 
@@ -172,7 +172,7 @@ Typical output looks like this JSON [`SystemFragment`] :
 
 ### Application properties
 
-`CereebroProperties` :
+[`CereebroProperties`] :
 
     # The host application component name
     # Defaults to the value of ${spring.application.name) (preferred), 
@@ -206,7 +206,7 @@ Note that when using yaml, consumers and dependencies should be defined as array
               name: aaa
               type: bbb
 
-Snitch actuator Endpoint properties :
+[`CereebroSnitchMvcEndpoint`] properties :
 
     # Relative path of the actuator endpoint
     endpoints.cereebro.path=/cereebro/snitch
@@ -274,7 +274,7 @@ To retrieve the [`System`] object provided by the HTTP API, you can get a [`Syst
 
 ### Application properties
 
-`CereebroServerProperties` :
+[`CereebroServerProperties`] :
 
     # Display name of your system
     cereebro.server.system.name=cereebro
@@ -307,3 +307,6 @@ To retrieve the [`System`] object provided by the HTTP API, you can get a [`Syst
 [`ConsumerHintAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring/src/main/java/io/cereebro/spring/annotation/ConsumerHintAnnotationRelationshipDetector.java
 [`DependencyHintAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring/src/main/java/io/cereebro/spring/annotation/DependencyHintAnnotationRelationshipDetector.java
 [`RelationshipHintsAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring/src/main/java/io/cereebro/spring/annotation/RelationshipHintsAnnotationRelationshipDetector.java
+[`CereebroServerProperties`]: https://github.com/cereebro/cereebro/blob/master/cereebro-server/src/main/java/io/cereebro/server/CereebroServerProperties.java
+[`CereebroProperties`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/CereebroProperties.java
+[`CereebroSnitchMvcEndpoint`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/actuate/CereebroSnitchMvcEndpoint.java
