@@ -55,21 +55,24 @@ You could implement your own `Snitch` without Spring if you wanted to, as the `c
 
 ### Automatic relationship detections
 
-The interface `RelationshipDetector` is in charge of analyzing some kind of application relationship.  
+The [`RelationshipDetector`] interface is in charge of analyzing some kind of application relationship.  
 
 Cereebro provides the following implementations by default : 
 
  * [`DataSourceRelationshipDetector`] : RDBMS dependencies
  * [`CassandraRelationshipDetector`] : Apache Cassandra dependencies
  * [`FeignClientAnnotationRelationshipDetector`] : HTTP service dependencies
- * [`ConfigurationPropertiesRelationshipDetector`] : Cereebro properties
+ * [`ConsumerHintAnnotationRelationshipDetector`] : Detect annotated beans as consumers
+ * [`DependencyHintAnnotationRelationshipDetector`] : Detect annotated beans as dependencies
+ * [`RelationshipHintsAnnotationRelationshipDetector`] : Detect multiple relationships
+ * [`ConfigurationPropertiesRelationshipDetector`] : Detect relationships from Cereebro properties
 
 Note that configuration properties should be used as a last resort for dependencies.  
 You should try to document dependencies by annotating beans and configuration classes with Cereebro annotations, because everything your application depends on should be materialized by some bean.  
 Consumers are not known by the application most of the times, but if these consumers cary the Cereebro Snitch, the Cereebro server will be able to reconstitute the relationship from the other side.  
 One valid case for relying on properties is to document a consumer outside the scope of the system.
 
-To detect new types of components, you can provide your own implementations of `RelationshipDetector` and declare them as Spring beans. For annotation based detection, you can extend `AnnotationRelationshipDetector<T>`.  
+To detect new types of components, you can provide your own implementations of [`RelationshipDetector`] and declare them as Spring beans. For annotation based detection, you can extend [`AnnotationRelationshipDetector<T>`](https://github.com/cereebro/cereebro/blob/master/cereebro-spring/src/main/java/io/cereebro/spring/annotation/AnnotationRelationshipDetector.java).  
 The Cereebro Snitch endpoint aggregates the results of all relationship detector instances in the Spring context.
 
 We welcome contributions to the `cereebro-snitch-spring-boot-autoconfigure` and `cereebro-spring-cloud-autoconfigure` modules for technologies and frameworks supported by Spring Boot and Spring Cloud.
@@ -293,3 +296,6 @@ To retrieve the `System` object provided by the HTTP API, you can get a `SystemS
 [`CassandraRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/cassandra/CassandraRelationshipDetector.java
 [`FeignClientAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring-cloud-autoconfigure/src/main/java/io/cereebro/spring/cloud/autoconfigure/feign/FeignClientAnnotationRelationshipDetector.java
 [`ConfigurationPropertiesRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/ConfigurationPropertiesRelationshipDetector.java
+[`ConsumerHintAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring/src/main/java/io/cereebro/spring/annotation/ConsumerHintAnnotationRelationshipDetector.java
+[`DependencyHintAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring/src/main/java/io/cereebro/spring/annotation/DependencyHintAnnotationRelationshipDetector.java
+[`RelationshipHintsAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring/src/main/java/io/cereebro/spring/annotation/RelationshipHintsAnnotationRelationshipDetector.java
