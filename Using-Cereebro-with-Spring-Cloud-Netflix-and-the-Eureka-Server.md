@@ -1,4 +1,4 @@
-# Gettign started with Cereebro, Spring Cloud Netflix and the Eureka Server
+# Getting started with Cereebro, Spring Cloud Netflix and the Eureka Server
 
 Cereebro is at its best when coupled to Spring Cloud and Netflix OSS.  
 
