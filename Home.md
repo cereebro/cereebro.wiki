@@ -194,9 +194,9 @@ Like they do for the health and info endpoints, we allow you to override the dec
     cereebro.eureka.instance.snitch.url=
 
     # The relative path of the Snitch endpoint
-    #   This path is relative to the server's address.
+    #   This path is relative to the hostname determined using EurekaInstanceConfigBean.
     #   Use this setting if the actuator runs on the same port as the application server,
-    #   but either the application or the management (or both) have a specific context path.
+    #   but either the application or the actuator (or both) have a specific context-path.
     cereebro.eureka.instance.snitch.url-path=
 
 ### Application properties
