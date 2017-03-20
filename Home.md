@@ -181,7 +181,7 @@ The following metadata keys are set by the [`EurekaMetadataPopulator`] :
  * `io.cereebro.snitch.uri` : The Snitch absolute URI
  * `io.cereebro.snitch.system-fragment-json` : String containing a [`SystemFragment`] serialized as JSON
 
-The Cereebro Server processes the system fragment directly, the Snitch URI is only here "just in case".
+The Cereebro Server processes the system fragment directly, the URI is here to identify the Snitch (and also "just in case").
 
 By default, our [`EurekaMetadataPopulator`] uses the same logic as spring-cloud-netflix to to determine the hostname and port, see [`EurekaInstanceConfigBean#getHostname(boolean)`](https://github.com/spring-cloud/spring-cloud-netflix/blob/master/spring-cloud-netflix-eureka-client/src/main/java/org/springframework/cloud/netflix/eureka/EurekaInstanceConfigBean.java).
 
