@@ -38,6 +38,12 @@ This starter will add the following behavior to your applications :
  * detect `@FeignClient` annotated beans as dependencies
  * populate the Eureka instance metadata with the Snitch endpoint URI and JSON `SystemFragment` 
 
+Don't forget to give your application a name, by order of preference we use : 
+
+ * `spring.application.name` : this name also used as a serviceId by Eureka and Feign
+ * `cereebro.application.component.name` : will override the spring name if set (you should probably not)
+ * a random UUID by default (please don't -- it's only here to prevent your app from crashing at startup)
+
 ## 2) Create a Cereebro Server
 
 The [Eureka Server](http://cloud.spring.io/spring-cloud-netflix/spring-cloud-netflix.html#spring-cloud-eureka-server) provides a centralized registry of all HTTP applications in the system.  
