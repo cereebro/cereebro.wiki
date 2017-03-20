@@ -15,10 +15,12 @@ The Cereebro server does not even have to access each application's Snitch endpo
 
 Add the following Spring Cloud starter in each application's pom.xml :
 
-    <dependency>
-        <groupId>io.cereebro</groupId>
-        <artifactId>cereebro-snitch-netflix-spring-cloud-starter</artifactId>
-    </dpendency>
+```xml
+<dependency>
+    <groupId>io.cereebro</groupId>
+    <artifactId>cereebro-snitch-netflix-spring-cloud-starter</artifactId>
+</dpendency>
+```
 
 This starter will add the following behavior to your app :
 
@@ -46,14 +48,14 @@ In both cases, you should add the `@EnableCereebroServer` annotation on some con
 Create a new Spring Cloud application with the following dependencies :
 
 ```xml
-    <dependency>
-        <groupId>io.cereebro</groupId>
-        <artifactId>cereebro-server</artifactId>
-    </dependency>
-    <dependency>
-        <groupId>io.cereebro</groupId>
-        <artifactId>cereebro-eureka-client-spring-cloud-starter</artifactId>
-    </dependency>
+<dependency>
+    <groupId>io.cereebro</groupId>
+    <artifactId>cereebro-server</artifactId>
+</dependency>
+<dependency>
+    <groupId>io.cereebro</groupId>
+    <artifactId>cereebro-eureka-client-spring-cloud-starter</artifactId>
+</dependency>
 ```
 
 Add the `@EnableCereebroServer` on a configuration class, for example : 
@@ -90,10 +92,10 @@ To visualize your system, open the `/cereebro/system` page on your Cereebro serv
 Add the following dependency to your Eureka server application :
 
 ```xml
-    <dependency>
-        <groupId>io.cereebro</groupId>
-        <artifactId>cereebro-server-eureka-addon-spring-cloud-starter</artifactId>
-    </dependency>
+<dependency>
+    <groupId>io.cereebro</groupId>
+    <artifactId>cereebro-server-eureka-addon-spring-cloud-starter</artifactId>
+</dependency>
 ```
 
 Add the `@EnableCereebroServer` annotation on some configuration class, for example : 
