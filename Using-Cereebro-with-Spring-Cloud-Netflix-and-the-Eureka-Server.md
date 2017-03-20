@@ -90,7 +90,7 @@ Configure the application to target your [Eureka Server](http://cloud.spring.io/
 
 Under the hood, the Cereebro server will use Spring Cloud's `DiscoveryClient` interface to consume the Eureka server's HTTP API and read each registered application's metadata.
 
-To visualize your system, open the `/cereebro/system` page on your Cereebro server application.
+To visualize your system's component graph, open the `/cereebro/system` page on your Cereebro server application.
 
 ### Cereebro Server as a Eureka server add-on
 
@@ -120,7 +120,7 @@ public class CereebroEurekaServerSampleApplication {
 
 Cereebro will use the Eureka server's internal registry to read each registered application's metadata.
 
-Voilà ! Hit `/cereebro/system` on your Eureka server to visualize your system.
+Voilà ! Hit `/cereebro/system` on your Eureka server to see what your system looks like.
 
 ## Learn more
 
