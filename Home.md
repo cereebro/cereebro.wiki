@@ -79,7 +79,7 @@ We welcome contributions to the `cereebro-snitch-spring-boot-autoconfigure` and 
 
 ### Using Cereebro annotations
 
-Some relationships cannot be detected automatically by us. For example, you may consume an API using tools like Spring's `RestTemplate`, in which case there is no way we can guess the name of the component your application depends on.  
+Some relationships cannot be detected automatically by us. For example, you may consume an HTTP API using tools like Spring's `RestTemplate`, in which case there is no way we can guess the name of the component your application depends on.  
 
 We have create Cereebro annotations to document your Spring `@Configuration` classes, `@Bean` factory methods or `@Component` classes.
  : 
