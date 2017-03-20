@@ -38,11 +38,14 @@ Two options for the Cereebro server using Eureka :
 
  * Create a separate Spring Cloud application that will consume the Eureka server's metadata
  * Use the Cereebro add-on for the Eureka server
+
+In both cases, you should add the `@EnableCereebroServer` annotation on some configuration class, for example your `@SpringBootApplication` class.
  
 ### Separate Cereebro Server
 
 Create a new Spring Cloud application with the following dependencies :
 
+```xml
     <dependency>
         <groupId>io.cereebro</groupId>
         <artifactId>cereebro-server</artifactId>
@@ -51,6 +54,21 @@ Create a new Spring Cloud application with the following dependencies :
         <groupId>io.cereebro</groupId>
         <artifactId>cereebro-eureka-client-spring-cloud-starter</artifactId>
     </dependency>
+```
+
+Add the `@EnableCereebroServer` on a configuration class, for example : 
+
+```java
+@SpringBootApplication
+@EnableCereebroServer
+public class CereebroServerEurekaClientApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(CereebroServerEurekaClientApplication.class, args);
+    }
+
+}
+```
 
 Configure the application to target your existing Eureka server with traditional Eureka instance properties :
 
@@ -71,10 +89,27 @@ To visualize your system, open the `/cereebro/system` page on your Cereebro serv
 
 Add the following dependency to your Eureka server application :
 
+```xml
     <dependency>
         <groupId>io.cereebro</groupId>
         <artifactId>cereebro-server-eureka-addon-spring-cloud-starter</artifactId>
     </dependency>
+```
+
+Add the `@EnableCereebroServer` annotation on some configuration class, for example : 
+
+```java
+@SpringBootApplication
+@EnableCereebroServer
+@EnableEurekaServer
+public class CereebroEurekaServerSampleApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(CereebroEurekaServerSampleApplication.class, args);
+    }
+
+}
+```
 
 Cereebro will use the Eureka server's internal registry to read each registered application's metadata.
 
