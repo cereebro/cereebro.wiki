@@ -79,3 +79,7 @@ Add the following dependency to your Eureka server application :
 Cereebro will use the Eureka server's internal registry to read each registered application's metadata.
 
 Voilà ! Hit `/cereebro/system` on your Eureka server to visualize your system.
+
+## Learn more
+
+Read the rest of our [documentation](https://github.com/cereebro/cereebro/wiki) to learn more about Cereebro.
