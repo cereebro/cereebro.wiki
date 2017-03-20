@@ -106,7 +106,9 @@ Example on a configuration class that brings multiple relationships :
         @DependencyHint(name = "some-web-service", type = "application/http"), 
         @DependencyHint(name = "some-database", type = "database/whatever")
     }, 
-    consumers = { @ConsumerHint(name = "mobile-application", type = "application/mobile" ) })
+    consumers = { 
+        @ConsumerHint(name = "mobile-application", type = "application/mobile" ) 
+    })
 public class ExternalImportConfiguration {
     // ...
 }
