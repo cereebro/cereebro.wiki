@@ -246,7 +246,7 @@ See the dedicated documentation for more information on [how we use Eureka](Usin
 
 ### Other sources
 
-The Cereebro server browses `SnitchRegistry` instances to access each Snitch.  
+The Cereebro server browses [`SnitchRegistry`] instances to access each [`Snitch`].  
 If you find a different way to discover information about components and their relationships, 
 you can implement your own `Snitch` and declare a new Spring Bean implementing `SnitchRegistry` in your Cereebro server application.
 
@@ -263,7 +263,7 @@ You can build your UI by consuming this resource and creating your own view,
 either on the Cereebro server using Spring MVC, or from a separate web application of yours.
 
 From the Cereebro server you can indeed use the Java API directly.  
-To retrieve the `System` object provided by the HTTP API, you can get a `SystemService` instance injected from the Spring Context.
+To retrieve the [`System`] object provided by the HTTP API, you can get a [`SystemService`] instance injected from the Spring Context.
 
 ### Application properties
 
@@ -287,6 +287,7 @@ To retrieve the `System` object provided by the HTTP API, you can get a `SystemS
 [`SnitchRegistry`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/SnitchRegistry.java
 [`System`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/System.java
 [`SystemResolver`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/SystemResolver.java
+[`SystemService`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/SystemService.java
 [`@DependencyHint`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/annotation/DependencyHint.java
 [`Dependency`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/Dependency.java
 [`@ConsumerHint`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/annotation/ConsumerHint.java
