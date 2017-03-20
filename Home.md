@@ -42,7 +42,7 @@ Out of the box `cereebro-snitch-spring-boot-starter` adds the following features
  * detect automatically :
    * SQL databases dependencies
    * Apache Cassandra database dependencies
- * detect beans annotated with Cereebro annotations : `@DependencyHint`, `@ConsumerHint` or `@RelationshipHints`
+ * detect beans annotated with Cereebro annotations : [`@DependencyHint`], [`@ConsumerHint`] or [`@RelationshipHints`]
  * detect relationships declared in application properties
  * provide an actuator `Snitch` endpoint that will reveal your applications relationships
 
@@ -59,10 +59,10 @@ The interface `RelationshipDetector` is in charge of analyzing some kind of appl
 
 Cereebro provides the following implementations by default : 
 
- * `DataSourceRelationshipDetector` : RDBMS dependencies
- * `CassandraRelationshipDetector` : Apache Cassandra dependencies
- * `FeignClientAnnotationRelationshipDetector` : HTTP service dependencies
- * `ConfigurationPropertiesRelationshipDetector` : Cereebro properties
+ * [`DataSourceRelationshipDetector`] : RDBMS dependencies
+ * [`CassandraRelationshipDetector`] : Apache Cassandra dependencies
+ * [`FeignClientAnnotationRelationshipDetector`] : HTTP service dependencies
+ * [`ConfigurationPropertiesRelationshipDetector`] : Cereebro properties
 
 Note that configuration properties should be used as a last resort for dependencies.  
 You should try to document dependencies by annotating beans and configuration classes with Cereebro annotations, because everything your application depends on should be materialized by some bean.  
@@ -289,3 +289,7 @@ To retrieve the `System` object provided by the HTTP API, you can get a `SystemS
 [`@ConsumerHint`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/annotation/ConsumerHint.java
 [`Consumer`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/Consumer.java
 [`@RelationshipHints`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/annotation/RelationshipHints.java
+[`DataSourceRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/jdbc/DataSourceRelationshipDetector.java
+[`CassandraRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/cassandra/CassandraRelationshipDetector.java
+[`FeignClientAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring-cloud-autoconfigure/src/main/java/io/cereebro/spring/cloud/autoconfigure/feign/FeignClientAnnotationRelationshipDetector.java
+[`ConfigurationPropertiesRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/ConfigurationPropertiesRelationshipDetector.java
