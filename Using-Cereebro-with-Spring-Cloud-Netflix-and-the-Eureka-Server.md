@@ -36,10 +36,10 @@ This starter will add the following behavior to your app :
 
 Two options for the Cereebro server using Eureka :
 
- * Create a separate Spring Cloud application that will consume the Eureka server's metadata (`DiscoveryClient`)
+ * Create a separate Spring Cloud application that will consume the Eureka server's metadata
  * Use the Cereebro add-on for the Eureka server
  
-### Cereebro Server as a DiscoveryClient
+### Separate Cereebro Server
 
 Create a new Spring Cloud application with the following dependencies :
 
@@ -63,6 +63,8 @@ Configure the application to target your existing Eureka server with traditional
     # URL of your Eureka server (ending with /eureka)
     eureka.client.service-url.defaultZone=
 
+Under the hood, the Cereebro server will use Spring Cloud's `DiscoveryClient` interface to consume the Eureka server's HTTP API and read each registered application's metadata.
+
 To visualize your system, open the `/cereebro/system` page on your Cereebro server application.
 
 ### Cereebro Server as a Eureka server add-on
@@ -74,4 +76,6 @@ Add the following dependency to your Eureka server application :
         <artifactId>cereebro-server-eureka-addon-spring-cloud-starter</artifactId>
     </dependency>
 
-Voila ! Hit `/cereebro/system` on your Eureka server to visualize your system.
+Cereebro will use the Eureka server's internal registry to read each registered application's metadata.
+
+Voilà ! Hit `/cereebro/system` on your Eureka server to visualize your system.
