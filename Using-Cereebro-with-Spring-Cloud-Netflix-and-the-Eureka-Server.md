@@ -1,17 +1,20 @@
 # Getting started with Cereebro, Spring Cloud Netflix and the Eureka Server
 
-Cereebro is at its best when coupled to Spring Cloud and Netflix OSS.  
+Cereebro is at its best when coupled to [Spring Cloud](http://projects.spring.io/spring-cloud) and [Netflix OSS](https://netflix.github.io).  
 
-The Eureka server provides a centralized registry of all HTTP applications in the system.  
-This is a gift for anyone trying to draw a component graph.  
-Cereebro leverages Eureka on both sides of the framework :
+It takes two steps to have your component graph drawn for you by Cereebro : 
+
+ 1) [Add the Cereebro Snitch for Spring Cloud Netflix to each application in your system](#1-add-the-cereebro-snitch-for-spring-cloud-netflix-to-each-application)
+ 2) [Create a Cereebro Server that will resolve a graph for you](#2-create-a-cereebro-server)
+
+Cereebro leverages Eureka on both sides :
 
  * The Cereebro Snitch on each application provides information to Eureka as metadata (Snitch Endpoint URI and `SystemFragment` JSON data)
  * The Cereebro Server can access that metadata and use the Eureka server as a `SnitchRegistry`
 
 The Cereebro server does not even have to access each application's Snitch endpoint, as the information is published on Eureka.
 
-## Add the Cereebro Snitch for Spring Cloud Netflix to each application
+## 1) Add the Cereebro Snitch for Spring Cloud Netflix to each application
 
 Add the following Spring Cloud starter in each application's pom.xml :
 
@@ -22,8 +25,7 @@ Add the following Spring Cloud starter in each application's pom.xml :
 </dpendency>
 ```
 
-This starter will add the following behavior to your app :
-
+This starter will add the following behavior to your applications :
 
  * detect automatically :
    * SQL databases dependencies
@@ -34,7 +36,10 @@ This starter will add the following behavior to your app :
  * detect `@FeignClient` annotated beans as dependencies
  * populate the Eureka instance metadata with the Snitch endpoint URI and JSON `SystemFragment` 
 
-## Create a Cereebro Server
+## 2) Create a Cereebro Server
+
+The [Eureka Server](http://cloud.spring.io/spring-cloud-netflix/spring-cloud-netflix.html#spring-cloud-eureka-server) provides a centralized registry of all HTTP applications in the system.  
+This is a gift for anyone trying to draw a component graph.  
 
 Two options for the Cereebro server using Eureka :
 
@@ -58,7 +63,7 @@ Create a new Spring Cloud application with the following dependencies :
 </dependency>
 ```
 
-Add the `@EnableCereebroServer` on a configuration class, for example : 
+Add the `@EnableCereebroServer` annotation on a configuration class, for example : 
 
 ```java
 @SpringBootApplication
