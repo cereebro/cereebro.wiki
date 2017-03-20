@@ -77,7 +77,7 @@ public class CereebroServerEurekaClientApplication {
 }
 ```
 
-Configure the application to target your existing Eureka server with traditional Eureka instance properties :
+Configure the application to target your existing Eureka server with traditional Eureka client properties :
 
     # No need to declare the Cereebro server as a service instance
     eureka.client.register-with-eureka=false
