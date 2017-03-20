@@ -38,7 +38,7 @@ This starter will add the following behavior to your applications :
  * detect `@FeignClient` annotated beans as dependencies
  * populate the Eureka instance metadata with the Snitch endpoint URI and JSON `SystemFragment` 
 
-Don't forget to give your application a name, by order of preference we use : 
+Don't forget to give your application a name, by order of preference we use the following properties : 
 
  * `spring.application.name` : this name also used as a serviceId by Eureka and Feign
  * `cereebro.application.component.name` : will override the spring name if set (you should probably not)
