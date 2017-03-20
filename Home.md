@@ -223,6 +223,14 @@ Snitch actuator Endpoint properties :
 The Cereebro Server is an aggregator of snitched information.  
 It must know the location of every `Snitch` in the system through its `SnitchRegistry`. 
 
+### Using Spring Cloud Netflix and Eureka
+
+The most powerful way to use Cereebro is along with [Spring Cloud, Netflix OSS and the Eureka server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server#create-a-cereebro-server). The Eureka server is a perfect Snitch registry because it should know every application in your system.  
+
+See [how to get started](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server#create-a-cereebro-server).
+
+### Spring Boot features
+
 Out of the box `cereebro-server-spring-boot-starter` allows you to target a fixed set of JSON resources (on the file system, classpath, HTTP...) through configuration properties, for example : 
 
     cereebro:
@@ -241,8 +249,7 @@ Out of the box `cereebro-server-spring-boot-starter` allows you to target a fixe
 This approach is somewhat limited, especially in a micro-service architecture where components come by the dozen.  
 Services may also have various security mechanisms to secure their Snitch endpoint, which we don't handle at this time (Spring's UrlResource does not handle curl style HTTP Basic credentials `http://user:password@hostname`).
 
-The most powerful way to use Cereebro is along with [Spring Cloud, Netflix OSS and the Eureka server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server#create-a-cereebro-server). The Eureka server is a perfect Snitch registry because it should know every application in your system.  
-See the dedicated documentation for more information on [how we use Eureka](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server#create-a-cereebro-server).
+You should use a static list of Snitch resources to document applications that cannot be analyzed dynamically, for example installed applications (mobile, desktop...) or short lived processes (batch, tasks...).
 
 ### Other sources
 
@@ -252,7 +259,7 @@ you can implement your own `Snitch` and declare a new Spring Bean implementing `
 
 This is basically what our own starters do. For example `cereebro-eureka-client-spring-cloud-starter` brings a configuration class that declares a `DiscoveryClientSnitchRegistry` bean.
 
-We may in the near future support Consul (the only problem being that it has [poor metadata support](https://github.com/spring-cloud/spring-cloud-consul/blob/master/docs/src/main/asciidoc/spring-cloud-consul.adoc#metadata-and-consul-tags)).
+We may support [Consul](https://github.com/spring-cloud/spring-cloud-consul/blob/master/docs/src/main/asciidoc/spring-cloud-consul.adoc#metadata-and-consul-tags) in the near feature (the only problem being that it has poor metadata support).
 
 ### Customizing the UI
 
