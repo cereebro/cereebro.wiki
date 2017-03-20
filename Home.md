@@ -74,6 +74,54 @@ The Cereebro Snitch endpoint aggregates the results of all relationship detector
 
 We welcome contributions to the `cereebro-snitch-spring-boot-autoconfigure` and `cereebro-spring-cloud-autoconfigure` modules for technologies and frameworks supported by Spring Boot and Spring Cloud.
 
+### Using Cereebro annotations
+
+Some relationships cannot be detected automatically by us. For example, you may consume an API using tools like Spring's `RestTemplate`, in which case there is no way we can guess the name of the component your application depends on.  
+
+We have create Cereebro annotations to document your Spring `@Configuration` classes, `@Bean` factory methods or `@Component` classes.
+ : 
+
+ * `@DependencyHint` declares a `Dependency` on a component
+ * `@ConsumerHint` declares a component that is a `Consumer` of the application
+ * `@RelationshipHints` allows you to declare multiple dependency and consumer hints at once
+
+Most of the time, you should be only documenting dependencies as they are always "materialized" by some bean or configuration. Consumers can be retrieved the other way around : if component A is a consumer of component B, then component B is a dependency of component A. The Cereebro server will resolve the dependencies of both components, and figure out the consumer relationship.
+
+Example on a configuration class factory method :
+
+```java
+@Bean
+@DependencyHint(name = "twitter-api", type = "application/http")
+public TwitterApiClient client(RestOperations restTemplate) {
+    return new TwitterApiClientImpl(restTemplate);
+}
+```
+
+Example on a configuration class that brings multiple relationships :
+```java
+@Configuration
+@Import({ ExternalConfigurationClassThatConfiguresManyRelationships.class })
+@RelationshipHints(
+    dependencies = { 
+        @DependencyHint(name = "some-web-service", type = "application/http"), 
+        @DependencyHint(name = "some-database", type = "database/whatever")
+    }, 
+    consumers = { @ConsumerHint(name = "mobile-application", type = "application/mobile" ) })
+public class ExternalImportConfiguration {
+    // ...
+}
+```
+
+Example on a Spring `@Component` class (`@Service`, `@Repository`, `@Controller`...) :
+
+```java
+@Component
+@DependencyHint(name = "google-maps-api", type = "application/http")
+public class TrackingService {
+    // ...
+}
+```
+
 ### Application properties
 
 `CereebroProperties` :
