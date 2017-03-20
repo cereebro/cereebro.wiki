@@ -2,7 +2,7 @@
 
 ## Getting Started
 
-The most effective way to use Cereebro is by coupling it with [Spring Cloud](http://projects.spring.io/spring-cloud) and [Netflix OSS](https://netflix.github.io) : [Get started with Cereebro, Netflix OSS and the Eureka server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server)
+The most effective way to use Cereebro is by coupling it with [Spring Cloud](http://projects.spring.io/spring-cloud) and [Netflix OSS](https://netflix.github.io) : [Get started with Cereebro, Spring Cloud Netflix and the Eureka server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server)
 
 ## Key concepts
 
