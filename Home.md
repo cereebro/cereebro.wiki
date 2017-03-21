@@ -49,7 +49,7 @@ Out of the box `cereebro-snitch-spring-boot-starter` adds the following features
 When using Spring Cloud Netflix, which we highly recommend for micro-service architectures, `cereebro-snitch-netflix-spring-cloud-starters` adds up :
 
  * detect `@FeignClient` annotated beans as dependencies (`cereebro-snitch-feign-spring-cloud-starter`)
- * populate the Eureka instance metadata with the Snitch endpoint URI and JSON `SystemFragment` (`cereebro-snitch-eureka-spring-cloud-starter`)
+ * populate Eureka metadata with the Snitch endpoint URI and JSON `SystemFragment` (`cereebro-snitch-eureka-spring-cloud-starter`)
 
 You could implement your own `Snitch` without Spring if you wanted to, as the `cereebro-core` modules does not depend on Spring. It would probably make you rewrite most of the relationship detection features though, as ours rely on the Spring Context and Spring Boot's conditional features.
 
@@ -316,6 +316,12 @@ To retrieve the [`System`] object provided by the HTTP API, you can get a [`Syst
     # Fixed list of Spring org.springframework.core.io.Resource that produce SystemFragment JSON
     # Use comma separated strings for properties files, or an array for yaml
     cereebro.server.system.snitch.resources=
+
+## Versions mapping
+
+|Cereebro|Spring Boot|Spring Cloud|
+|---|---|---|
+|0.0.1|1.4.5.RELEASE|Camden.SR6|
 
 [`Component`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/Component.java
 [`ComponentRelationships`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/ComponentRelationships.java
