@@ -127,6 +127,16 @@ public class TrackingService {
 }
 ```
 
+If you write a client library for your API, you can put the annotation directly on your interface, so that any bean implementing your interface will be picked up by our detectors :
+
+```java
+/** Note : you only need cereebro-core on the classpath */
+@DependencyHint(name = "my-api", type = "application/http")
+public interface MyApiClient {
+    // ...
+}
+```
+
 ### Snitch Endpoint
 
 The [Snitch Endpoint][`CereebroSnitchMvcEndpoint`] is a [Spring Boot actuator endpoint](http://docs.spring.io/spring-boot/docs/current/reference/html/production-ready-endpoints.html) that publishes the relationships information detected.
