@@ -2,7 +2,7 @@
 
 ## Getting Started
 
-The most effective way to use Cereebro is by coupling it with [Spring Cloud](http://projects.spring.io/spring-cloud) and [Netflix OSS](https://netflix.github.io) : [Get started with Cereebro, Spring Cloud Netflix and the Eureka server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server)
+The most effective way to use Cereebro is by coupling it with [Spring Cloud](http://projects.spring.io/spring-cloud) and [Netflix OSS](https://netflix.github.io) : [Get started with Cereebro, Spring Cloud Netflix and the Eureka Server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server)
 
 ## Key concepts
 
@@ -31,6 +31,7 @@ On the server side :
 ## Cereebro Snitch
 
 A Cereebro Snitch consists of two things : 
+
  * a unique URI that can be accessed somehow
  * providing a `SystemFragment`, either as a Java object or JSON
 
@@ -182,7 +183,7 @@ Typical output looks like this JSON [`SystemFragment`] :
 
 ### Using Spring Cloud Netflix and Eureka
 
-When using the Snitch for Spring Cloud Netflix (`cereebro-snitch-netflix-spring-cloud-starter`), Cereebro will populate Eureka metadata upon registration with the Eureka server.  
+When using the Snitch for Spring Cloud Netflix (`cereebro-snitch-netflix-spring-cloud-starter`), Cereebro will populate Eureka metadata upon registration with the Eureka Server.  
 
 ![cereebro-eureka-component-diagram](https://cereebro.github.io/images/cereebro-eureka.png)
 
@@ -264,7 +265,7 @@ It must know the location of every `Snitch` in the system through its `SnitchReg
 
 ### Using Spring Cloud Netflix and Eureka
 
-The most powerful way to use Cereebro is along with [Spring Cloud, Netflix OSS and the Eureka server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server#create-a-cereebro-server). The Eureka server is a perfect Snitch registry because it should know every application in your system.  
+The most powerful way to use Cereebro is along with [Spring Cloud, Netflix OSS and the Eureka Server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server#create-a-cereebro-server). The Eureka Server is a perfect Snitch registry because it should know every application in your system.  
 
 See [how to get started](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server#create-a-cereebro-server).
 
@@ -294,9 +295,9 @@ You should only use a static list of Snitch resources to document applications t
 
 ### Other sources
 
-The Cereebro server browses [`SnitchRegistry`] instances to access each [`Snitch`].  
+The Cereebro Server browses [`SnitchRegistry`] instances to access each [`Snitch`].  
 If you find a different way to discover information about components and their relationships, 
-you can implement your own `Snitch` and declare a new Spring Bean implementing `SnitchRegistry` in your Cereebro server application.
+you can implement your own `Snitch` and declare a new Spring Bean implementing `SnitchRegistry` in your Cereebro Server application.
 
 This is basically what our own starters do. For example `cereebro-eureka-client-spring-cloud-starter` brings a configuration class that declares a `DiscoveryClientSnitchRegistry` bean.
 
@@ -306,13 +307,13 @@ We may support [Consul](https://github.com/spring-cloud/spring-cloud-consul/blob
 
 ### Customizing the UI
 
-The Cereebro offers a basic UI at `/cereebro/system`.  
+The Cereebro Server offers a basic UI at `/cereebro/system`.  
 This same resource can also be consumed as a JSON/HTTP API by adding a header (`Accept: application/json`) or appending `.json` at the end of the path.
 
 You can build your UI by consuming this resource and creating your own view, 
-either on the Cereebro server using Spring MVC, or from a separate web application of yours.
+either on the Cereebro Server using Spring MVC, or from a separate web application of yours.
 
-From the Cereebro server you can indeed use the Java API directly.  
+From the Cereebro Server you can indeed use the Java API directly.  
 To retrieve the [`System`] object provided by the HTTP API, you can get a [`SystemService`] instance injected from the Spring Context.
 
 ### Application properties
