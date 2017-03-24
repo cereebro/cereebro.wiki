@@ -12,7 +12,7 @@ Cereebro leverages Eureka on both sides :
  * The Cereebro Snitch on each application provides information to Eureka as metadata (Snitch Endpoint URI and `SystemFragment` JSON data)
  * The Cereebro Server can access that metadata and use the Eureka server as a `SnitchRegistry`
 
-![cereebro-eureka-component-diagram](https://github.com/cereebro/cereebro.github.io/blob/a3ffb9f661a31c4f74ed3fc106a9216d6d36e164/images/cereebro-eureka.png?raw=true)
+![cereebro-eureka-component-diagram](https://cereebro.github.io/images/cereebro-eureka.png)
 
 The Cereebro server does not even have to access each application's Snitch endpoint, as the information is published on Eureka.
 
