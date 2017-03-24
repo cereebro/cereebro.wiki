@@ -24,6 +24,7 @@ Add the following Spring Cloud starter in each application's pom.xml :
 <dependency>
     <groupId>io.cereebro</groupId>
     <artifactId>cereebro-snitch-netflix-spring-cloud-starter</artifactId>
+    <version>0.0.2</version>
 </dpendency>
 ```
 
@@ -64,10 +65,12 @@ Create a new Spring Cloud application with the following dependencies :
 <dependency>
     <groupId>io.cereebro</groupId>
     <artifactId>cereebro-server-spring-boot-starter</artifactId>
+    <version>0.0.2</version>
 </dependency>
 <dependency>
     <groupId>io.cereebro</groupId>
     <artifactId>cereebro-eureka-client-spring-cloud-starter</artifactId>
+    <version>0.0.2</version>
 </dependency>
 ```
 
