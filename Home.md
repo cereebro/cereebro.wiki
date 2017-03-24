@@ -184,7 +184,7 @@ Typical output looks like this JSON [`SystemFragment`] :
 
 When using the Snitch for Spring Cloud Netflix (`cereebro-snitch-netflix-spring-cloud-starter`), Cereebro will populate Eureka metadata upon registration with the Eureka server.  
 
-![cereebro-eureka-component-diagram](https://github.com/cereebro/cereebro.github.io/blob/a3ffb9f661a31c4f74ed3fc106a9216d6d36e164/images/cereebro-eureka.png?raw=true)
+![cereebro-eureka-component-diagram](https://cereebro.github.io/images/cereebro-eureka.png)
 
 The following metadata keys are set by the [`EurekaMetadataPopulator`] : 
 
@@ -270,7 +270,7 @@ See [how to get started](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka
 
 ### Spring Boot features
 
-![cereebro-spring-boot-component-diagram](https://github.com/cereebro/cereebro.github.io/blob/master/images/cereebro-boot.png?raw=true)
+![cereebro-spring-boot-component-diagram](https://cereebro.github.io/images/cereebro-boot.png)
 
 Out of the box `cereebro-server-spring-boot-starter` allows you to target a fixed set of JSON resources (on the file system, classpath, HTTP...) through configuration properties, for example : 
 
