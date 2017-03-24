@@ -111,6 +111,7 @@ Add the following dependency to your Eureka server application :
 <dependency>
     <groupId>io.cereebro</groupId>
     <artifactId>cereebro-server-eureka-addon-spring-cloud-starter</artifactId>
+    <version>0.0.2</version>
 </dependency>
 ```
 
