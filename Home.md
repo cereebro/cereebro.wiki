@@ -270,6 +270,8 @@ See [how to get started](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka
 
 ### Spring Boot features
 
+![cereebro-spring-boot-component-diagram](https://github.com/cereebro/cereebro.github.io/blob/master/images/cereebro-boot.png?raw=true)
+
 Out of the box `cereebro-server-spring-boot-starter` allows you to target a fixed set of JSON resources (on the file system, classpath, HTTP...) through configuration properties, for example : 
 
     cereebro:
