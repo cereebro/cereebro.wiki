@@ -132,4 +132,6 @@ Voilà ! Hit `/cereebro/system` on your Eureka server to see what your system lo
 
 ## Learn more
 
+See our [Spring Cloud Netflix samples](https://github.com/cereebro/cereebro-samples).
+
 Read the rest of our [documentation](https://github.com/cereebro/cereebro/wiki) to learn more about Cereebro.
