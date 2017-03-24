@@ -193,9 +193,9 @@ The following metadata keys are set by the [`EurekaMetadataPopulator`] :
 
 The Cereebro Server processes the system fragment directly, the URI is here to identify the Snitch (and also "just in case").
 
-By default, our [`EurekaMetadataPopulator`] uses the same logic as spring-cloud-netflix to to determine the hostname and port, see [`EurekaInstanceConfigBean#getHostname(boolean)`](https://github.com/spring-cloud/spring-cloud-netflix/blob/master/spring-cloud-netflix-eureka-client/src/main/java/org/springframework/cloud/netflix/eureka/EurekaInstanceConfigBean.java).
+By default, [`EurekaMetadataPopulator`] uses the same logic as spring-cloud-netflix to to determine the hostname and port, see [`EurekaInstanceConfigBean#getHostname(boolean)`](https://github.com/spring-cloud/spring-cloud-netflix/blob/master/spring-cloud-netflix-eureka-client/src/main/java/org/springframework/cloud/netflix/eureka/EurekaInstanceConfigBean.java).
 
-Like they do for the health and info endpoints, we allow you to override the declared Snitch URI with two mutually exclusive properties :
+Like they do for the health and info endpoints, we allow you to override the declared Snitch URI with two mutually exclusive properties ([`EurekaInstanceSnitchProperties`]) :
 
     # The absolute path of the Snitch endpoint
     #   This setting will take precedence over the relative path if both are set.
@@ -359,3 +359,4 @@ To retrieve the [`System`] object provided by the HTTP API, you can get a [`Syst
 [`CereebroProperties`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/CereebroProperties.java
 [`CereebroSnitchMvcEndpoint`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/actuate/CereebroSnitchMvcEndpoint.java
 [`EurekaMetadataPopulator`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring-cloud-autoconfigure/src/main/java/io/cereebro/spring/cloud/autoconfigure/eureka/EurekaMetadataPopulator.java
+[`EurekaInstanceSnitchProperties`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring-cloud-autoconfigure/src/main/java/io/cereebro/spring/cloud/autoconfigure/eureka/EurekaInstanceSnitchProperties.java
