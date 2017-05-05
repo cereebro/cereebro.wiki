@@ -61,7 +61,7 @@ When using Spring Cloud Netflix, which we highly recommend for micro-service arc
 You could implement your own `Snitch` without Spring if you wanted to, as the `cereebro-core` modules does not depend on Spring. 
 It would probably make you rewrite most of the relationship detection features though, as ours rely on the Spring Context and Spring Boot's conditional features.
 
-### Automatic relationship detections
+### Automatic relationship detection
 
 The [`RelationshipDetector`] interface is in charge of analyzing some kind of application relationship.  
 
