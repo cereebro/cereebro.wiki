@@ -1,4 +1,4 @@
-# Cereebro
+# ![Cereebro](https://raw.githubusercontent.com/cereebro/cereebro.github.io/master/images/cereebro.png)
 
 ## Getting Started
 
