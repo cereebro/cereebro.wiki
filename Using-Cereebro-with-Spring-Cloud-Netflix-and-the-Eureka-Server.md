@@ -4,7 +4,7 @@ Cereebro is at its best when coupled to [Spring Cloud](http://projects.spring.io
 
 It takes two steps to have your component graph drawn for you by Cereebro : 
 
- 1) [Add the Cereebro Snitch for Spring Cloud Netflix to each application in your system](#1-add-the-cereebro-snitch-for-spring-cloud-netflix-to-each-application)
+ 1) [Add the Cereebro Snitch Spring Boot Starter to each application in your system](#1-add-the-cereebro-snitch-for-spring-cloud-netflix-to-each-application)
  2) [Create a Cereebro Server that will resolve a graph for you](#2-create-a-cereebro-server)
 
 Cereebro leverages Eureka on both sides :
