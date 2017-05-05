@@ -390,9 +390,9 @@ To retrieve the [`System`] object provided by the HTTP API, you can get a [`Syst
 [`CereebroSnitchMvcEndpoint`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/actuate/CereebroSnitchMvcEndpoint.java
 [`EurekaMetadataPopulator`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring-cloud-autoconfigure/src/main/java/io/cereebro/spring/cloud/autoconfigure/eureka/EurekaMetadataPopulator.java
 [`EurekaInstanceSnitchProperties`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring-cloud-autoconfigure/src/main/java/io/cereebro/spring/cloud/autoconfigure/eureka/EurekaInstanceSnitchProperties.java
-[`RabbitRelationshipDetector`]: 
-[`ElasticSearchRelationshipDetector`]: 
-[`EurekaServerRelationshipDetector`]: 
-[`MongoDbRelationshipDetector`]: 
-[`Neo4jRelationshipDetector`]: 
-[`RedisRelationshipDetector`]: 
+[`RabbitRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/amqp/RabbitRelationshipDetector.java
+[`ElasticSearchRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/elastic/ElasticSearchRelationshipDetector.java
+[`EurekaServerRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/eureka/EurekaServerRelationshipDetector.java
+[`MongoDbRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/mongo/MongoDbRelationshipDetector.java
+[`Neo4jRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/neo4j/Neo4jRelationshipDetector.java
+[`RedisRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/redis/RedisRelationshipDetector.java
