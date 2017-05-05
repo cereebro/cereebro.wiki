@@ -47,12 +47,13 @@ Out of the box `cereebro-snitch-spring-boot-starter` adds the following features
  * detect relationships declared in application properties
  * provide an actuator `Snitch` endpoint that will reveal your applications relationships
 
-When using Spring Cloud Netflix, which we highly recommend for micro-service architectures, `cereebro-snitch-netflix-spring-cloud-starters` adds up :
+When using Spring Cloud Netflix, which we highly recommend for micro-service architectures, we add :
 
  * detect `@FeignClient` annotated beans as dependencies (`cereebro-snitch-feign-spring-cloud-starter`)
  * populate Eureka metadata with the Snitch endpoint URI and JSON `SystemFragment` (`cereebro-snitch-eureka-spring-cloud-starter`)
 
-You could implement your own `Snitch` without Spring if you wanted to, as the `cereebro-core` modules does not depend on Spring. It would probably make you rewrite most of the relationship detection features though, as ours rely on the Spring Context and Spring Boot's conditional features.
+You could implement your own `Snitch` without Spring if you wanted to, as the `cereebro-core` modules does not depend on Spring. 
+It would probably make you rewrite most of the relationship detection features though, as ours rely on the Spring Context and Spring Boot's conditional features.
 
 ### Automatic relationship detections
 
@@ -80,7 +81,8 @@ We welcome contributions to the `cereebro-snitch-spring-boot-autoconfigure` and 
 
 ### Using Cereebro annotations
 
-Some relationships cannot be detected automatically by us. For example, you may consume an HTTP API using tools like Spring's `RestTemplate`, in which case there is no way we can guess the name of the component your application depends on.  
+Some relationships cannot be detected automatically by us. For example, you may consume an HTTP API using tools like Spring's `RestTemplate`, 
+in which case there is no way we can guess the name of the component your application depends on.  
 
 We have create Cereebro annotations to document your Spring `@Configuration` classes, `@Bean` factory methods or `@Component` classes.
  : 
@@ -183,7 +185,7 @@ Typical output looks like this JSON [`SystemFragment`] :
 
 ### Using Spring Cloud Netflix and Eureka
 
-When using the Snitch for Spring Cloud Netflix (`cereebro-snitch-netflix-spring-cloud-starter`), Cereebro will populate Eureka metadata upon registration with the Eureka Server.  
+When using Spring Cloud Netflix, Cereebro will populate Eureka metadata upon registration with the Eureka Server.  
 
 ![cereebro-eureka-component-diagram](https://cereebro.github.io/images/cereebro-eureka.png)
 
@@ -202,13 +204,15 @@ Like they do for the health and info endpoints, we allow you to override the dec
     #   This setting will take precedence over the relative path if both are set.
     #   Use this if the actuator runs on a different port than the application server,
     #   or if you want to register an https url.
-    cereebro.eureka.instance.snitch.url=
+    cereebro.snitch.eureka.endpoint-url=
 
     # The relative path of the Snitch endpoint
     #   This path is relative to the hostname determined using EurekaInstanceConfigBean.
     #   Use this setting if the actuator runs on the same port as the application server,
     #   but either the application or the actuator (or both) have a specific context-path.
-    cereebro.eureka.instance.snitch.url-path=
+    cereebro.snitch.eureka.endpoint-url-path=
+    
+You can switch off Eureka metadata population by setting `cereebro.snitch.eureka.enabled` to `false`.
 
 ### Application properties
 
@@ -263,6 +267,19 @@ Note that when using yaml, consumers and dependencies should be defined as array
 The Cereebro Server is an aggregator of snitched information.  
 It must know the location of every `Snitch` in the system through its `SnitchRegistry`. 
 
+Out of the box `cereebro-server-spring-boot-starter` allows you to target a fixed set of JSON resources (on the file system, classpath, HTTP...) through configuration properties, for example : 
+
+    cereebro:
+      server:
+        system:
+          name: your system name
+          snitch:
+            resources: 
+              - 'classpath:/snitches/some-fragment-of-my-system.json'
+              - 'file:///somewhere/other-part-of-my-system.json'
+
+You should only use a static list of Snitch resources to document applications that cannot be analyzed dynamically, for example installed applications (mobile, desktop...) or short lived processes (batch, tasks...).
+
 ### Using Spring Cloud Netflix and Eureka
 
 The most powerful way to use Cereebro is along with [Spring Cloud, Netflix OSS and the Eureka Server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server#create-a-cereebro-server). The Eureka Server is a perfect Snitch registry because it should know every application in your system.  
@@ -273,7 +290,7 @@ See [how to get started](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka
 
 ![cereebro-spring-boot-component-diagram](https://cereebro.github.io/images/cereebro-boot.png)
 
-Out of the box `cereebro-server-spring-boot-starter` allows you to target a fixed set of JSON resources (on the file system, classpath, HTTP...) through configuration properties, for example : 
+If you are not using Spring Cloud, you could target manually each application's Snitch endpoint from your Eureka server : 
 
     cereebro:
       server:
@@ -284,14 +301,9 @@ Out of the box `cereebro-server-spring-boot-starter` allows you to target a fixe
               - 'http://first-application/cereebro/snitch'
               - 'http://second-application/cereebro/snitch'
               - 'http://third-application/cereebro/snitch'
-              # ...
-              - 'classpath:/snitches/some-fragment-of-my-system.json'
-              - 'file:///somewhere/other-part-of-my-system.json'
 
 This approach is somewhat limited, especially in a micro-service architecture where components come by the dozen.  
 Services may also have various security mechanisms to secure their Snitch endpoint, which we don't handle at this time (Spring's `UrlResource` does not handle curl style HTTP Basic credentials `http://user:password@hostname`).
-
-You should only use a static list of Snitch resources to document applications that cannot be analyzed dynamically, for example installed applications (mobile, desktop...) or short lived processes (batch, tasks...).
 
 ### Other sources
 
