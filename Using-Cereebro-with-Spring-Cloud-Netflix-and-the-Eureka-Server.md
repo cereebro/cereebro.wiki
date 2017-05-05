@@ -25,7 +25,17 @@ Add the following Spring Boot starter in each application's pom.xml :
     <groupId>io.cereebro</groupId>
     <artifactId>cereebro-snitch-spring-boot-starter</artifactId>
     <version>1.0.0</version>
-</dpendency>
+</dependency>
+
+<!-- Your usual Spring Cloud Feign and Eureka Client dependencies -->
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-eureka</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-feign</artifactId>
+</dependency>
 ```
 
 This starter will add the following behavior to your applications :
