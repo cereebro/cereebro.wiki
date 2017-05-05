@@ -49,8 +49,8 @@ Out of the box `cereebro-snitch-spring-boot-starter` adds the following features
 
 When using Spring Cloud Netflix, which we highly recommend for micro-service architectures, we add :
 
- * detect `@FeignClient` annotated beans as dependencies (`cereebro-snitch-feign-spring-cloud-starter`)
- * populate Eureka metadata with the Snitch endpoint URI and JSON `SystemFragment` (`cereebro-snitch-eureka-spring-cloud-starter`)
+ * detect `@FeignClient` annotated beans as dependencies
+ * populate Eureka metadata with the Snitch endpoint URI and JSON `SystemFragment`
 
 You could implement your own `Snitch` without Spring if you wanted to, as the `cereebro-core` modules does not depend on Spring. 
 It would probably make you rewrite most of the relationship detection features though, as ours rely on the Spring Context and Spring Boot's conditional features.
@@ -311,7 +311,7 @@ The Cereebro Server browses [`SnitchRegistry`] instances to access each [`Snitch
 If you find a different way to discover information about components and their relationships, 
 you can implement your own `Snitch` and declare a new Spring Bean implementing `SnitchRegistry` in your Cereebro Server application.
 
-This is basically what our own starters do. For example `cereebro-eureka-client-spring-cloud-starter` brings a configuration class that declares a `DiscoveryClientSnitchRegistry` bean.
+This is basically what our own starters do : by making your Cereebro Server a Eureka Client, we activate a configuration class that declares a `DiscoveryClientSnitchRegistry` bean.
 
 For example, [Zipkin](http://zipkin.io/) takes another angle on how to discover relationships between micro-services at runtime (tracing). Zipkin's API could very well be adapted as a Cereebro [`Snitch`].
 
