@@ -41,8 +41,13 @@ We provide Spring Boot and Spring Cloud starters to speed things up.
 Out of the box `cereebro-snitch-spring-boot-starter` adds the following features to your application : 
 
  * detect automatically :
-   * SQL databases dependencies
-   * Apache Cassandra database dependencies
+   * SQL databases (MySQL, Oracle, DB2, MSSQL...)
+   * Apache Cassandra databases
+   * Redis clusters
+   * MongoDB databases
+   * Elasticsearch connections
+   * Neo4j databases
+   * RabbitMQ connections
  * detect beans annotated with Cereebro annotations : [`@DependencyHint`], [`@ConsumerHint`] or [`@RelationshipHints`]
  * detect relationships declared in application properties
  * provide an actuator `Snitch` endpoint that will reveal your applications relationships
@@ -50,6 +55,7 @@ Out of the box `cereebro-snitch-spring-boot-starter` adds the following features
 When using Spring Cloud Netflix, which we highly recommend for micro-service architectures, we add :
 
  * detect `@FeignClient` annotated beans as dependencies
+ * detect dependencies to a Eureka Server
  * populate Eureka metadata with the Snitch endpoint URI and JSON `SystemFragment`
 
 You could implement your own `Snitch` without Spring if you wanted to, as the `cereebro-core` modules does not depend on Spring. 
@@ -64,6 +70,12 @@ Cereebro provides the following implementations by default :
  * [`DataSourceRelationshipDetector`] : RDBMS dependencies
  * [`CassandraRelationshipDetector`] : Apache Cassandra dependencies
  * [`FeignClientAnnotationRelationshipDetector`] : HTTP service dependencies
+ * [`RabbitRelationshipDetector`] : RabbitMQ dependencies
+ * [`ElasticSearchRelationshipDetector`] : Elasticsearch dependencies
+ * [`EurekaServerRelationshipDetector`] : Eureka Server dependencies
+ * [`MongoDbRelationshipDetector`] : MongoDB dependencies
+ * [`Neo4jRelationshipDetector`] : Neo4j dependencies
+ * [`RedisRelationshipDetector`] : Redis dependencies
  * [`ConsumerHintAnnotationRelationshipDetector`] : Detect annotated beans as consumers
  * [`DependencyHintAnnotationRelationshipDetector`] : Detect annotated beans as dependencies
  * [`RelationshipHintsAnnotationRelationshipDetector`] : Detect multiple relationships
@@ -378,3 +390,9 @@ To retrieve the [`System`] object provided by the HTTP API, you can get a [`Syst
 [`CereebroSnitchMvcEndpoint`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/actuate/CereebroSnitchMvcEndpoint.java
 [`EurekaMetadataPopulator`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring-cloud-autoconfigure/src/main/java/io/cereebro/spring/cloud/autoconfigure/eureka/EurekaMetadataPopulator.java
 [`EurekaInstanceSnitchProperties`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring-cloud-autoconfigure/src/main/java/io/cereebro/spring/cloud/autoconfigure/eureka/EurekaInstanceSnitchProperties.java
+[`RabbitRelationshipDetector`]: 
+[`ElasticSearchRelationshipDetector`]: 
+[`EurekaServerRelationshipDetector`]: 
+[`MongoDbRelationshipDetector`]: 
+[`Neo4jRelationshipDetector`]: 
+[`RedisRelationshipDetector`]: 
