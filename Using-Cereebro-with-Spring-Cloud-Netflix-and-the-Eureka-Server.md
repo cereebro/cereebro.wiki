@@ -16,15 +16,15 @@ Cereebro leverages Eureka on both sides :
 
 The Cereebro server does not even have to access each application's Snitch endpoint, as the information is published on Eureka.
 
-## 1) Add the Cereebro Snitch for Spring Cloud Netflix to each application
+## 1) Add the Cereebro Snitch to each application
 
-Add the following Spring Cloud starter in each application's pom.xml :
+Add the following Spring Boot starter in each application's pom.xml :
 
 ```xml
 <dependency>
     <groupId>io.cereebro</groupId>
-    <artifactId>cereebro-snitch-netflix-spring-cloud-starter</artifactId>
-    <version>0.0.2</version>
+    <artifactId>cereebro-snitch-spring-boot-starter</artifactId>
+    <version>1.0.0</version>
 </dpendency>
 ```
 
@@ -33,6 +33,11 @@ This starter will add the following behavior to your applications :
  * detect automatically :
    * SQL databases dependencies
    * Apache Cassandra database dependencies
+   * Redis dependencies
+   * MongoDB dependencies
+   * Elasticsearch dependencies
+   * Neo4j dependencies
+   * RabbitMQ dependencies
  * detect beans annotated with Cereebro annotations : `@DependencyHint`, `@ConsumerHint` or `@RelationshipHints`
  * detect relationships declared in application properties
  * provide an actuator `Snitch` endpoint that will reveal your applications relationships
@@ -65,12 +70,11 @@ Create a new Spring Cloud application with the following dependencies :
 <dependency>
     <groupId>io.cereebro</groupId>
     <artifactId>cereebro-server-spring-boot-starter</artifactId>
-    <version>0.0.2</version>
+    <version>1.0.0</version>
 </dependency>
 <dependency>
-    <groupId>io.cereebro</groupId>
-    <artifactId>cereebro-eureka-client-spring-cloud-starter</artifactId>
-    <version>0.0.2</version>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-eureka</artifactId>
 </dependency>
 ```
 
@@ -103,15 +107,21 @@ Under the hood, the Cereebro server will use Spring Cloud's `DiscoveryClient` in
 
 To visualize your system's component graph, open the `/cereebro/system` page on your Cereebro server application.
 
+See the [sample source code](https://github.com/cereebro/cereebro-samples/tree/master/cereebro-sample-cloud-netflix-server-eureka-client).
+
 ### Cereebro Server as a Eureka server add-on
 
-Add the following dependency to your Eureka server application :
+Add the following dependencies to your Eureka server application :
 
 ```xml
 <dependency>
     <groupId>io.cereebro</groupId>
-    <artifactId>cereebro-server-eureka-addon-spring-cloud-starter</artifactId>
-    <version>0.0.2</version>
+    <artifactId>cereebro-server-spring-boot-starter</artifactId>
+    <version>1.0.0</version>
+</dependency>
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-eureka-server</artifactId>
 </dependency>
 ```
 
@@ -133,6 +143,8 @@ public class CereebroEurekaServerSampleApplication {
 Cereebro will use the Eureka server's internal registry to read each registered application's metadata.
 
 Voilà ! Hit `/cereebro/system` on your Eureka server to see what your system looks like.
+
+See the [sample source code](https://github.com/cereebro/cereebro-samples/tree/master/cereebro-sample-cloud-netflix-server-eureka-addon).
 
 ## Learn more
 
