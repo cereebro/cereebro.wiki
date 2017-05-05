@@ -89,7 +89,7 @@ One valid case for relying on properties is to document a consumer outside the s
 To detect new types of components, you can provide your own implementations of [`RelationshipDetector`] and declare them as Spring beans. For annotation based detection, you can extend [`AnnotationRelationshipDetector<T>`](https://github.com/cereebro/cereebro/blob/master/cereebro-spring/src/main/java/io/cereebro/spring/annotation/AnnotationRelationshipDetector.java).  
 The Cereebro Snitch endpoint aggregates the results of all relationship detector instances in the Spring context.
 
-We welcome contributions to the `cereebro-snitch-spring-boot-autoconfigure` and `cereebro-spring-cloud-autoconfigure` modules for technologies and frameworks supported by Spring Boot and Spring Cloud.
+We welcome contributions to the `cereebro-snitch` module for technologies supported by Spring Boot and Spring Cloud.
 
 ### Using Cereebro annotations
 
@@ -378,16 +378,16 @@ To retrieve the [`System`] object provided by the HTTP API, you can get a [`Syst
 [`@ConsumerHint`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/annotation/ConsumerHint.java
 [`Consumer`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/Consumer.java
 [`@RelationshipHints`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/annotation/RelationshipHints.java
-[`DataSourceRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/jdbc/DataSourceRelationshipDetector.java
-[`CassandraRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/cassandra/CassandraRelationshipDetector.java
+[`DataSourceRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/jdbc/DataSourceRelationshipDetector.java
+[`CassandraRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/cassandra/CassandraRelationshipDetector.java
 [`FeignClientAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring-cloud-autoconfigure/src/main/java/io/cereebro/spring/cloud/autoconfigure/feign/FeignClientAnnotationRelationshipDetector.java
-[`ConfigurationPropertiesRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/ConfigurationPropertiesRelationshipDetector.java
+[`ConfigurationPropertiesRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/ConfigurationPropertiesRelationshipDetector.java
 [`ConsumerHintAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring/src/main/java/io/cereebro/spring/annotation/ConsumerHintAnnotationRelationshipDetector.java
 [`DependencyHintAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring/src/main/java/io/cereebro/spring/annotation/DependencyHintAnnotationRelationshipDetector.java
 [`RelationshipHintsAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring/src/main/java/io/cereebro/spring/annotation/RelationshipHintsAnnotationRelationshipDetector.java
 [`CereebroServerProperties`]: https://github.com/cereebro/cereebro/blob/master/cereebro-server/src/main/java/io/cereebro/server/CereebroServerProperties.java
-[`CereebroProperties`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/CereebroProperties.java
-[`CereebroSnitchMvcEndpoint`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch-spring-boot-autoconfigure/src/main/java/io/cereebro/spring/boot/autoconfigure/actuate/CereebroSnitchMvcEndpoint.java
+[`CereebroProperties`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/CereebroProperties.java
+[`CereebroSnitchMvcEndpoint`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/actuate/CereebroSnitchMvcEndpoint.java
 [`EurekaMetadataPopulator`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring-cloud-autoconfigure/src/main/java/io/cereebro/spring/cloud/autoconfigure/eureka/EurekaMetadataPopulator.java
 [`EurekaInstanceSnitchProperties`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring-cloud-autoconfigure/src/main/java/io/cereebro/spring/cloud/autoconfigure/eureka/EurekaInstanceSnitchProperties.java
 [`RabbitRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/amqp/RabbitRelationshipDetector.java
