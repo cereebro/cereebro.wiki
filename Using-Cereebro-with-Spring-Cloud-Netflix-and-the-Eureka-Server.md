@@ -121,6 +121,8 @@ See the [sample source code](https://github.com/cereebro/cereebro-samples/tree/m
 
 ### Cereebro Server as a Eureka server add-on
 
+![cereebro-server-eureka-addon](https://cereebro.github.io/images/cereebro-eureka-addon.png)
+
 Add the following dependencies to your Eureka server application :
 
 ```xml
