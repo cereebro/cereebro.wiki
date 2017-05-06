@@ -362,7 +362,7 @@ To retrieve the [`System`] object provided by the HTTP API, you can get a [`Syst
 |0.0.2|1.4.5.RELEASE|Camden.SR6|
 |0.0.3|1.4.5.RELEASE|Camden.SR6|
 |0.0.4|1.4.5.RELEASE|Camden.SR6|
-|1.0.0-SNAPSHOT|1.4.5.RELEASE|Camden.SR6|
+|1.0.0|1.4.5.RELEASE|Camden.SR6|
 
 [`Component`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/Component.java
 [`ComponentRelationships`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/ComponentRelationships.java
