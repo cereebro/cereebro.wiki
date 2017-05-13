@@ -226,6 +226,12 @@ Like they do for the health and info endpoints, we allow you to override the dec
     
 You can switch off Eureka metadata population by setting `cereebro.snitch.eureka.enabled` to `false`.
 
+### Command line / Installed applications
+
+For command line or installed applications, you can either log the SystemFragment on application startup or write it to a file (see the application properties section). You could run the application with one of these options during tests, or just once manually.
+
+You can then make these files available to your Cereebro Server, and use them to complete your component graph with `cereebro.server.snitch.resources=classpath:xxx.json` (see Cereebro Server properties for more info).
+
 ### Application properties
 
 [`CereebroProperties`] :
@@ -244,6 +250,15 @@ You can switch off Eureka metadata population by setting `cereebro.snitch.eureka
     # Consumer components
     cereebro.application.consumers[0].component.name
     cereebro.application.consumers[0].component.type
+    
+    # Log the SystemFragment on startup
+    cereebro.snitch.log-on-startup=false
+    
+    # Write the SystemFragment to a file on startup
+    cereebro.snitch.file.enabled=false
+    # File location, temporary file by default
+    # (the location of the temp file will be logged)
+    cereebro.snitch.file.location=
 
 Note that when using yaml, consumers and dependencies should be defined as arrays :
 
