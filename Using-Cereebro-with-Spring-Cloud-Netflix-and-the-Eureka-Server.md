@@ -24,7 +24,7 @@ Add the following Spring Boot starter in each application's pom.xml :
 <dependency>
     <groupId>io.cereebro</groupId>
     <artifactId>cereebro-snitch-spring-boot-starter</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
 </dependency>
 
 <!-- Your usual Spring Cloud Feign and Eureka Client dependencies -->
@@ -80,7 +80,7 @@ Create a new Spring Cloud application with the following dependencies :
 <dependency>
     <groupId>io.cereebro</groupId>
     <artifactId>cereebro-server-spring-boot-starter</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
 </dependency>
 <dependency>
     <groupId>org.springframework.cloud</groupId>
@@ -129,7 +129,7 @@ Add the following dependencies to your Eureka server application :
 <dependency>
     <groupId>io.cereebro</groupId>
     <artifactId>cereebro-server-spring-boot-starter</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
 </dependency>
 <dependency>
     <groupId>org.springframework.cloud</groupId>
