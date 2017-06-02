@@ -48,6 +48,8 @@ Out of the box `cereebro-snitch-spring-boot-starter` adds the following features
    * Elasticsearch connections
    * Neo4j databases
    * RabbitMQ connections
+   * OAuth 2.0 authorization server (token info / user info)
+   * Applications downstream of a Zuul proxy
  * detect beans annotated with Cereebro annotations : [`@DependencyHint`], [`@ConsumerHint`] or [`@RelationshipHints`]
  * detect relationships declared in application properties
  * provide an actuator `Snitch` endpoint that will reveal your applications relationships
@@ -88,6 +90,8 @@ One valid case for relying on properties is to document a consumer outside the s
 
 To detect new types of components, you can provide your own implementations of [`RelationshipDetector`] and declare them as Spring beans. For annotation based detection, you can extend [`AnnotationRelationshipDetector<T>`](https://github.com/cereebro/cereebro/blob/master/cereebro-spring/src/main/java/io/cereebro/spring/annotation/AnnotationRelationshipDetector.java).  
 The Cereebro Snitch endpoint aggregates the results of all relationship detector instances in the Spring context.
+
+Detectors can be customized or deactivated with properties, see the configuration options for more info.
 
 We welcome contributions to the `cereebro-snitch` module for technologies supported by Spring Boot and Spring Cloud.
 
@@ -390,6 +394,13 @@ either on the Cereebro Server using Spring MVC, or from a separate web applicati
 From the Cereebro Server you can indeed use the Java API directly.  
 To retrieve the [`System`] object provided by the HTTP API, you can get a [`SystemService`] instance injected from the Spring Context.
 
+### Caching
+
+By default, the system is resolved everytime the page is opened.  
+For large production systems, caching can be added in standard Spring fashion. 
+See the [Spring Boot documentation](http://docs.spring.io/spring-boot/docs/1.4.5.RELEASE/reference/htmlsingle/#boot-features-caching) to configure a cache manager using your favorite tool.  
+`DefaultSystemService#get` is annotated with `@CacheResult`, meaning that the resolved `System` will be cached if  a `CacheManager` is available in the Spring Context. The cache is named `io.cereebro.system`.
+
 ### Application properties
 
 [`CereebroServerProperties`] :
@@ -413,6 +424,7 @@ To retrieve the [`System`] object provided by the HTTP API, you can get a [`Syst
 |0.0.3|1.4.5.RELEASE|Camden.SR6|
 |0.0.4|1.4.5.RELEASE|Camden.SR6|
 |1.0.0|1.4.5.RELEASE|Camden.SR6|
+|1.1.0|1.4.5.RELEASE|Camden.SR6|
 
 [`Component`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/Component.java
 [`ComponentRelationships`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/ComponentRelationships.java
