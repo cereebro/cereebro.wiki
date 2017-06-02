@@ -259,6 +259,41 @@ You can then make these files available to your Cereebro Server, and use them to
     # File location, temporary file by default
     # (the location of the temp file will be logged)
     cereebro.snitch.file.location=
+    
+    ########################
+    # Detectors
+    ########################
+    # Rabbit MQ
+    cereebro.snitch.detect.rabbit.enabled=true
+    
+    # Cassandra
+    cereebro.snitch.detect.cassandra.enabled=true
+
+    # Eureka
+    cereebro.snitch.detect.eureka.enabled=true
+    cereebro.snitch.detect.eureka.default-name=eureka-server
+
+    # JDBC DataSource
+    cereebro.snitch.detect.eureka.enabled=true
+    cereebro.snitch.detect.eureka.default-name=default_db
+
+    # Mongo DB
+    cereebro.snitch.detect.mongo.enabled=true
+
+    # Neo4j
+    cereebro.snitch.detect.neo4j.enabled=true
+    cereebro.snitch.detect.neo4j.default-name=default
+
+    # OAuth 2.0
+    cereebro.snitch.detect.oauth2.authorization-server.enabled=true
+    cereebro.snitch.detect.oauth2.authorization-server.default-name=oauth2-authorization-server
+
+    # Redis
+    cereebro.snitch.detect.redis.enabled=true
+    cereebro.snitch.detect.redis.default-name=default
+
+    # Zuul routes
+    cereebro.snitch.detect.zuul.enabled=true
 
 Note that when using yaml, consumers and dependencies should be defined as arrays :
 
