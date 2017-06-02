@@ -78,8 +78,8 @@ Cereebro provides the following implementations by default :
  * [`MongoDbRelationshipDetector`] : MongoDB dependencies
  * [`Neo4jRelationshipDetector`] : Neo4j dependencies
  * [`RedisRelationshipDetector`] : Redis dependencies
- * [`AuthorizationServerRelationshipDetector`]: OAuth 2.0 
- * [`ZuulRouteRelationshipDetector`]: Applications downstream of a Zuul proxy
+ * [`AuthorizationServerRelationshipDetector`]: OAuth 2.0 authorization server dependencies
+ * [`ZuulRouteRelationshipDetector`]: Dependencies to applications proxied by Zuul
  * [`ConsumerHintAnnotationRelationshipDetector`] : Detect annotated beans as consumers
  * [`DependencyHintAnnotationRelationshipDetector`] : Detect annotated beans as dependencies
  * [`RelationshipHintsAnnotationRelationshipDetector`] : Detect multiple relationships
