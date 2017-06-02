@@ -2,7 +2,7 @@
 
 ## Getting Started with Cereebro
 
-The most effective way to use Cereebro is by coupling it with [Spring Cloud](http://projects.spring.io/spring-cloud) and [Netflix OSS](https://netflix.github.io) : [Get started with Cereebro, Spring Cloud Netflix and the Eureka Server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server)
+The most effective way to use Cereebro is by coupling it with [Spring Cloud](http://projects.spring.io/spring-cloud) and [Netflix OSS](https://netflix.github.io) : [Get started with Cereebro, Spring Cloud Netflix and the Eureka Server](Getting-Started)
 
 ## Key concepts
 
@@ -311,7 +311,7 @@ You should only use a static list of Snitch resources to document applications t
 
 The most powerful way to use Cereebro is along with [Spring Cloud, Netflix OSS and the Eureka Server](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server#create-a-cereebro-server). The Eureka Server is a perfect Snitch registry because it should know every application in your system.  
 
-See [how to get started](Using-Cereebro-with-Spring-Cloud-Netflix-and-the-Eureka-Server#create-a-cereebro-server).
+See [how to get started](Getting-Started#create-a-cereebro-server).
 
 ### Spring Boot features
 
