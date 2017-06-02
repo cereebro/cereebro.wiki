@@ -78,6 +78,8 @@ Cereebro provides the following implementations by default :
  * [`MongoDbRelationshipDetector`] : MongoDB dependencies
  * [`Neo4jRelationshipDetector`] : Neo4j dependencies
  * [`RedisRelationshipDetector`] : Redis dependencies
+ * [`AuthorizationServerRelationshipDetector`]: OAuth 2.0 
+ * [`ZuulRouteRelationshipDetector`]: Applications downstream of a Zuul proxy
  * [`ConsumerHintAnnotationRelationshipDetector`] : Detect annotated beans as consumers
  * [`DependencyHintAnnotationRelationshipDetector`] : Detect annotated beans as dependencies
  * [`RelationshipHintsAnnotationRelationshipDetector`] : Detect multiple relationships
@@ -440,21 +442,23 @@ See the [Spring Boot documentation](http://docs.spring.io/spring-boot/docs/1.4.5
 [`@ConsumerHint`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/annotation/ConsumerHint.java
 [`Consumer`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/Consumer.java
 [`@RelationshipHints`]:https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/annotation/RelationshipHints.java
-[`DataSourceRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/jdbc/DataSourceRelationshipDetector.java
-[`CassandraRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/cassandra/CassandraRelationshipDetector.java
-[`FeignClientAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/feign/FeignClientAnnotationRelationshipDetector.java
-[`ConfigurationPropertiesRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/ConfigurationPropertiesRelationshipDetector.java
+[`DataSourceRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/jdbc/DataSourceRelationshipDetector.java
+[`CassandraRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/cassandra/CassandraRelationshipDetector.java
+[`FeignClientAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/feign/FeignClientAnnotationRelationshipDetector.java
+[`ConfigurationPropertiesRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/ConfigurationPropertiesRelationshipDetector.java
 [`ConsumerHintAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring/src/main/java/io/cereebro/spring/annotation/ConsumerHintAnnotationRelationshipDetector.java
 [`DependencyHintAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring/src/main/java/io/cereebro/spring/annotation/DependencyHintAnnotationRelationshipDetector.java
 [`RelationshipHintsAnnotationRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-spring/src/main/java/io/cereebro/spring/annotation/RelationshipHintsAnnotationRelationshipDetector.java
 [`CereebroServerProperties`]: https://github.com/cereebro/cereebro/blob/master/cereebro-server/src/main/java/io/cereebro/server/CereebroServerProperties.java
-[`CereebroProperties`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/CereebroProperties.java
-[`CereebroSnitchMvcEndpoint`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/actuate/CereebroSnitchMvcEndpoint.java
-[`EurekaMetadataPopulator`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/eureka/EurekaMetadataPopulator.java
-[`EurekaInstanceSnitchProperties`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/eureka/EurekaInstanceSnitchProperties.java
-[`RabbitRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/amqp/RabbitRelationshipDetector.java
-[`ElasticSearchRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/elastic/ElasticSearchRelationshipDetector.java
-[`EurekaServerRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/eureka/EurekaServerRelationshipDetector.java
-[`MongoDbRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/mongo/MongoDbRelationshipDetector.java
-[`Neo4jRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/neo4j/Neo4jRelationshipDetector.java
-[`RedisRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/1.0.x/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/redis/RedisRelationshipDetector.java
+[`CereebroProperties`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/CereebroProperties.java
+[`CereebroSnitchMvcEndpoint`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/actuate/CereebroSnitchMvcEndpoint.java
+[`EurekaMetadataPopulator`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/eureka/EurekaMetadataPopulator.java
+[`EurekaInstanceSnitchProperties`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/eureka/EurekaInstanceSnitchProperties.java
+[`RabbitRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/amqp/RabbitRelationshipDetector.java
+[`ElasticSearchRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/elastic/ElasticSearchRelationshipDetector.java
+[`EurekaServerRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/eureka/EurekaServerRelationshipDetector.java
+[`MongoDbRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/mongo/MongoDbRelationshipDetector.java
+[`Neo4jRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/neo4j/Neo4jRelationshipDetector.java
+[`RedisRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/redis/RedisRelationshipDetector.java
+[`AuthorizationServerRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/oauth2/AuthorizationServerRelationshipDetector.java
+[`ZuulRouteRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/zuul/ZuulRouteRelationshipDetector.java
