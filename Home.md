@@ -280,8 +280,8 @@ You can then make these files available to your Cereebro Server, and use them to
     cereebro.snitch.detect.eureka.default-name=eureka-server
 
     # JDBC DataSource
-    cereebro.snitch.detect.eureka.enabled=true
-    cereebro.snitch.detect.eureka.default-name=default_db
+    cereebro.snitch.detect.jdbc.enabled=true
+    cereebro.snitch.detect.jdbc.default-name=default_db
 
     # Mongo DB
     cereebro.snitch.detect.mongo.enabled=true
