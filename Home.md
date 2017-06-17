@@ -417,7 +417,11 @@ See the [Spring Boot documentation](http://docs.spring.io/spring-boot/docs/1.4.5
     # Use comma separated strings for properties files, or an array for yaml
     cereebro.server.system.snitch.resources=
 
-## Versions mapping
+## Versions
+
+See the whole [change log](http://cereebro.io/releases).
+
+Mapping with Spring versions :
 
 |Cereebro|Spring Boot|Spring Cloud|
 |---|---|---|
