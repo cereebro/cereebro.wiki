@@ -50,6 +50,7 @@ Out of the box `cereebro-snitch-spring-boot-starter` adds the following features
    * RabbitMQ connections
    * OAuth 2.0 authorization server (token info / user info)
    * Applications downstream of a Zuul proxy
+   * LDAP servers
  * detect beans annotated with Cereebro annotations : [`@DependencyHint`], [`@ConsumerHint`] or [`@RelationshipHints`]
  * detect relationships declared in application properties
  * provide an actuator `Snitch` endpoint that will reveal your applications relationships
@@ -80,6 +81,7 @@ Cereebro provides the following implementations by default :
  * [`RedisRelationshipDetector`] : Redis dependencies
  * [`AuthorizationServerRelationshipDetector`]: OAuth 2.0 authorization server dependencies
  * [`ZuulRouteRelationshipDetector`]: Dependencies to applications proxied by Zuul
+ * [`LdapRelationshipDetector`] : LDAP server dependencies
  * [`ConsumerHintAnnotationRelationshipDetector`] : Detect annotated beans as consumers
  * [`DependencyHintAnnotationRelationshipDetector`] : Detect annotated beans as dependencies
  * [`RelationshipHintsAnnotationRelationshipDetector`] : Detect multiple relationships
@@ -300,6 +302,10 @@ You can then make these files available to your Cereebro Server, and use them to
 
     # Zuul routes
     cereebro.snitch.detect.zuul.enabled=true
+    
+    # LDAP
+    cereebro.snitch.detect.ldap.enabled=true
+    cereebro.snitch.detect.ldap.default-name=default
 
 Note that when using yaml, consumers and dependencies should be defined as arrays :
 
@@ -467,3 +473,4 @@ Mapping with Spring versions :
 [`RedisRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/redis/RedisRelationshipDetector.java
 [`AuthorizationServerRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/oauth2/AuthorizationServerRelationshipDetector.java
 [`ZuulRouteRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/zuul/ZuulRouteRelationshipDetector.java
+[`LdapRelationshipDetector`]: https://github.com/cereebro/cereebro/blob/master/cereebro-snitch/src/main/java/io/cereebro/snitch/detect/ldap/LdapRelationshipDetector.java
