@@ -438,6 +438,9 @@ Mapping with Spring versions :
 |1.0.0|1.4.5.RELEASE|Camden.SR6|
 |1.1.0|1.4.5.RELEASE|Camden.SR6|
 |1.2.0|1.5.4.RELEASE|Dalston.SR1|
+|1.2.1|1.5.4.RELEASE|Dalston.SR1|
+|1.2.2|1.5.6.RELEASE|Dalston.SR2|
+|1.2.3|1.5.6.RELEASE|Dalston.SR2|
 
 [`Component`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/Component.java
 [`ComponentRelationships`]: https://github.com/cereebro/cereebro/blob/master/cereebro-core/src/main/java/io/cereebro/core/ComponentRelationships.java
